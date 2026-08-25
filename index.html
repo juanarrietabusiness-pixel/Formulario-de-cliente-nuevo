@@ -235,6 +235,96 @@
   }
   .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* ---- Bloque prioritario: los 7 elementos de la venta ---- */
+  .priority-intro {
+    background: linear-gradient(180deg, rgba(245,166,35,0.10), rgba(245,166,35,0.02));
+    border: 1px solid rgba(245,166,35,0.35);
+    border-radius: var(--radius-lg);
+    padding: 26px 24px;
+    margin-bottom: 24px;
+  }
+  .priority-intro .kicker {
+    display: inline-block; font-size: 10px; font-weight: 800;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); background: rgba(245,166,35,0.14);
+    border-radius: 100px; padding: 4px 12px; margin-bottom: 12px;
+  }
+  .priority-intro h2 {
+    font-family: 'Display', 'Inter', system-ui, sans-serif;
+    font-weight: 900; font-size: 20px; letter-spacing: -0.01em; margin-bottom: 8px;
+  }
+  .priority-intro p { color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+  .priority-steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .priority-step {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-muted); background: var(--bg-input);
+    border: 1px solid var(--border); border-radius: 100px; padding: 6px 12px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .priority-step .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border); transition: background 0.2s;
+  }
+  .priority-step.done { color: var(--green); border-color: rgba(78,203,113,0.45); }
+  .priority-step.done .dot { background: var(--green); }
+  .priority-count { font-size: 11px; color: var(--text-muted); margin-top: 12px; }
+  .priority-count strong { color: var(--accent); }
+
+  .form-section.priority { border-color: rgba(245,166,35,0.32); }
+  .section-icon.num {
+    background: var(--accent); color: #050D1F;
+    font-family: 'Display', 'Inter', system-ui, sans-serif;
+    font-weight: 900; font-size: 16px;
+  }
+  .element-tag {
+    display: inline-block; font-size: 9px; font-weight: 800;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+    background: rgba(245,166,35,0.12); border-radius: 100px;
+    padding: 2px 9px; margin-bottom: 5px;
+  }
+  .why-note {
+    font-size: 11px; color: var(--text-muted); line-height: 1.55;
+    border-left: 2px solid var(--accent); padding-left: 10px; margin-bottom: 4px;
+  }
+  .field.missing input, .field.missing textarea, .field.missing select {
+    border-color: var(--red); box-shadow: 0 0 0 3px rgba(255,107,107,0.12);
+  }
+
+  /* ---- Subida de logo ---- */
+  .field label.logo-drop {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0;
+    color: var(--text-secondary); border: 1px dashed var(--border);
+    border-radius: var(--radius); background: var(--bg-input);
+    padding: 14px 16px; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .field label.logo-drop:hover, .field label.logo-drop.dragover {
+    border-color: var(--border-focus); background: var(--blue-dim);
+  }
+  .logo-drop input[type="file"] { display: none; }
+  .logo-preview {
+    width: 62px; height: 62px; border-radius: var(--radius); background: #FFFFFF;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .logo-preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .logo-preview .ph { font-size: 20px; color: #5A7399; }
+  .logo-info { min-width: 0; }
+  .logo-info strong {
+    display: block; font-size: 13px; color: var(--text); font-weight: 700;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .logo-info span { font-size: 11px; color: var(--text-muted); }
+  .logo-remove {
+    margin-left: auto; background: none; border: 1px solid var(--border);
+    color: var(--text-secondary); border-radius: var(--radius);
+    padding: 6px 12px; font-size: 12px; font-family: inherit; cursor: pointer;
+    flex-shrink: 0;
+  }
+  .logo-remove:hover { border-color: var(--red); color: var(--red); }
+
   @media print { .page { display: none; } }
 </style>
 </head>
@@ -244,12 +334,12 @@
   <header class="header">
     <div class="header-badge">Juancito Ads</div>
     <h1>Formulario de <span>Onboarding</span></h1>
-    <p>Completa esta ficha con la informacion de tu marca. Mientras mas detalles nos des, mejor podremos crear contenido y campanas que realmente representen tu negocio.</p>
+    <p>Completa esta ficha con la informacion de tu marca. Las 7 secciones marcadas como <strong>PRIORIDAD</strong> son los 7 elementos de cualquier venta: sin ellos no podemos escribir los anuncios ni armar las campanas de Meta Ads. Todo lo demas suma, pero eso es lo indispensable.</p>
   </header>
 
   <form id="onboardingForm">
 
-    <!-- 1. DATOS DEL NEGOCIO -->
+    <!-- DATOS DEL NEGOCIO -->
     <div class="form-section" data-section="Datos del Negocio">
       <div class="section-header">
         <div class="section-icon orange">&#9733;</div>
@@ -320,66 +410,65 @@
       </div>
     </div>
 
-    <!-- 2. PRODUCTOS / SERVICIOS -->
-    <div class="form-section" data-section="Productos y Servicios">
-      <div class="section-header">
-        <div class="section-icon blue">&#9880;</div>
-        <div><h2>Productos y Servicios</h2><p class="sub">Que vendes y como lo vendes</p></div>
+    <!-- INTRO: LOS 7 ELEMENTOS -->
+    <div class="priority-intro">
+      <div class="kicker">Prioridad maxima</div>
+      <h2>Los 7 elementos de cualquier venta</h2>
+      <p>Esta es la secuencia exacta en la que las personas toman la decision de compra. Mientras mas elementos tengamos, mas posibilidades hay de cerrar ventas — y mejor podemos escribir los anuncios de Meta Ads. Responde estas 7 secciones aunque sea con lo que sepas hoy: es la base de todo el contenido.</p>
+      <div class="priority-steps" id="prioritySteps">
+        <div class="priority-step" data-step="1"><span class="dot"></span>1. Publico</div>
+        <div class="priority-step" data-step="2"><span class="dot"></span>2. Problema</div>
+        <div class="priority-step" data-step="3"><span class="dot"></span>3. Solucion</div>
+        <div class="priority-step" data-step="4"><span class="dot"></span>4. Diferenciales</div>
+        <div class="priority-step" data-step="5"><span class="dot"></span>5. Testimonios</div>
+        <div class="priority-step" data-step="6"><span class="dot"></span>6. Objeciones</div>
+        <div class="priority-step" data-step="7"><span class="dot"></span>7. Garantia</div>
       </div>
-      <div class="field-group">
-        <div class="field">
-          <label>Describe que vendes o que servicio ofreces <span class="req">*</span>
-            <span class="hint">Se especifico: productos estrella, rangos de precio, categorias principales</span>
-          </label>
-          <textarea name="descripcion_producto" rows="4" placeholder="Ej: Vendemos lentes oftalmicos y de sol. Nuestro producto estrella son los lentes progresivos con filtro azul ($120-$280)..."></textarea>
-        </div>
-        <div class="field">
-          <label>Rango de precios<span class="hint">Precio mas bajo y mas alto que manejas</span></label>
-          <input type="text" name="rango_precios" placeholder="Ej: $15 - $500">
-        </div>
-        <div class="field">
-          <label>Que diferencia a tu negocio de la competencia? <span class="req">*</span>
-            <span class="hint">Se honesto: por que te eligen a ti y no al de al lado?</span>
-          </label>
-          <textarea name="diferenciacion" rows="3" placeholder="Ej: Somos la unica optica con laboratorio propio - entregamos en el mismo dia..."></textarea>
-        </div>
-        <div class="field">
-          <label>Donde vendes hoy?</label>
-          <div class="checkbox-grid">
-            <label class="checkbox-item"><input type="checkbox" name="canal_venta" value="Tienda fisica"> Tienda fisica</label>
-            <label class="checkbox-item"><input type="checkbox" name="canal_venta" value="WhatsApp"> WhatsApp</label>
-            <label class="checkbox-item"><input type="checkbox" name="canal_venta" value="Instagram DM"> Instagram DM</label>
-            <label class="checkbox-item"><input type="checkbox" name="canal_venta" value="Sitio web / e-commerce"> Sitio web / e-commerce</label>
-            <label class="checkbox-item"><input type="checkbox" name="canal_venta" value="Delivery apps"> Delivery apps</label>
-            <label class="checkbox-item"><input type="checkbox" name="canal_venta" value="Otro"> Otro</label>
-          </div>
-        </div>
-        <div class="field">
-          <label>Metodos de pago que aceptas</label>
-          <input type="text" name="metodos_pago" placeholder="Ej: Yappy, efectivo, tarjeta, transferencia ACH...">
-        </div>
-      </div>
+      <div class="priority-count" id="priorityCount">Elementos completos: <strong>0 de 7</strong></div>
     </div>
 
-    <!-- 3. AUDIENCIA / PUBLICO IDEAL -->
-    <div class="form-section" data-section="Audiencia y Publico Ideal">
+    <!-- ELEMENTO 1: PUBLICO -->
+    <div class="form-section priority" data-section="1. PUBLICO — A quien le vendes" data-step="1">
       <div class="section-header">
-        <div class="section-icon green">&#9824;</div>
-        <div><h2>Audiencia y Publico Ideal</h2><p class="sub">A quien le vendes — mientras mas sepas de tu cliente, mejor apuntamos las campanas</p></div>
+        <div class="section-icon num">1</div>
+        <div>
+          <div class="element-tag">Elemento 1 de 7 · Prioridad</div>
+          <h2>Publico</h2>
+          <p class="sub">Datos demograficos relevantes: edad, genero, trabajo, estado civil, etc.</p>
+        </div>
       </div>
       <div class="field-group">
+        <div class="why-note">Con esto segmentamos los publicos dentro de Meta Ads y decidimos a quien le hablamos en cada anuncio.</div>
         <div class="field-row">
           <div class="field">
             <label>Rango de edad de tus clientes <span class="req">*</span></label>
-            <input type="text" name="rango_edad" placeholder="Ej: 25-45 anos">
+            <input type="text" name="rango_edad" data-key="1" placeholder="Ej: 25-45 anos">
           </div>
           <div class="field">
-            <label>Genero predominante</label>
-            <select name="genero">
+            <label>Genero predominante <span class="req">*</span></label>
+            <select name="genero" data-key="1">
               <option value="">Seleccionar...</option>
               <option>Mayormente mujeres</option>
               <option>Mayormente hombres</option>
               <option>Mixto / parejo</option>
+              <option>No aplica</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Trabajo / ocupacion <span class="req">*</span><span class="hint">A que se dedican la mayoria de tus clientes?</span></label>
+            <input type="text" name="ocupacion" data-key="1" placeholder="Ej: Empleadas de oficina, duenos de PyMEs, mamas que trabajan...">
+          </div>
+          <div class="field">
+            <label>Estado civil / etapa de vida</label>
+            <select name="estado_civil">
+              <option value="">Seleccionar...</option>
+              <option>Mayormente solteros</option>
+              <option>Mayormente en pareja / casados</option>
+              <option>Con hijos pequenos</option>
+              <option>Con hijos adolescentes o mayores</option>
+              <option>Mixto</option>
               <option>No aplica</option>
             </select>
           </div>
@@ -458,20 +547,306 @@
       </div>
     </div>
 
-    <!-- 4. IDENTIDAD VISUAL -->
+    <!-- ELEMENTO 2: PROBLEMA -->
+    <div class="form-section priority" data-section="2. PROBLEMA — La necesidad principal" data-step="2">
+      <div class="section-header">
+        <div class="section-icon num">2</div>
+        <div>
+          <div class="element-tag">Elemento 2 de 7 · Prioridad</div>
+          <h2>Problema</h2>
+          <p class="sub">Cual es el problema mas grande que tiene tu publico — de todos, siempre el mas grande</p>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="why-note">El problema es el gancho del anuncio: los primeros 3 segundos de un reel o el titular de un anuncio salen de aqui. Centrate en una sola necesidad principal, no en una lista.</div>
+        <div class="field">
+          <label>El problema MAS GRANDE de tu publico <span class="req">*</span>
+            <span class="hint">Uno solo, el principal. Que es lo que mas le duele o lo que mas lo frustra antes de encontrarte?</span>
+          </label>
+          <textarea name="problema_principal" data-key="2" rows="4" placeholder="Ej: La gente compra lentes baratos que le dan dolor de cabeza y termina gastando dos veces porque nadie le midio bien la vista..."></textarea>
+        </div>
+        <div class="field">
+          <label>Como describe el cliente ese problema con SUS propias palabras? <span class="req">*</span>
+            <span class="hint">Frases textuales que te dicen por WhatsApp o en el local. Esto lo usamos tal cual en los anuncios</span>
+          </label>
+          <textarea name="problema_palabras" data-key="2" rows="3" placeholder="Ej: 'Es que ya probe con otros lentes y no veo bien', 'no tengo tiempo de ir', 'siempre me sale carisimo'..."></textarea>
+        </div>
+        <div class="field">
+          <label>Que le pasa si NO resuelve ese problema?<span class="hint">La consecuencia real: dinero perdido, tiempo, salud, imagen, estres</span></label>
+          <textarea name="problema_consecuencia" rows="3" placeholder="Ej: Sigue con dolores de cabeza, baja su rendimiento en el trabajo y termina gastando el doble en 6 meses..."></textarea>
+        </div>
+        <div class="field">
+          <label>Problemas secundarios<span class="hint">Otros dolores mas pequenos que tambien resuelves</span></label>
+          <textarea name="problemas_secundarios" rows="2" placeholder="Ej: No saben que montura les queda, no quieren esperar una semana, no manejan al centro..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ELEMENTO 3: SOLUCION -->
+    <div class="form-section priority" data-section="3. SOLUCION — Como resuelves ese problema" data-step="3">
+      <div class="section-header">
+        <div class="section-icon num">3</div>
+        <div>
+          <div class="element-tag">Elemento 3 de 7 · Prioridad</div>
+          <h2>Solucion</h2>
+          <p class="sub">Como tu producto o servicio le resuelve el problema a tus clientes</p>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="why-note">Problema y solucion tienen que estar relacionados directamente: lo que escribas aqui debe responder, punto por punto, al problema del elemento 2.</div>
+        <div class="field">
+          <label>Como tu producto o servicio resuelve ESE problema? <span class="req">*</span>
+            <span class="hint">Conecta con el problema del elemento 2. Explicalo como se lo explicarias a un cliente en el local</span>
+          </label>
+          <textarea name="solucion_problema" data-key="3" rows="4" placeholder="Ej: Hacemos el examen de vista gratis con optometra certificado y montamos el lente en nuestro laboratorio el mismo dia, asi el cliente sale viendo bien y sin dolores de cabeza..."></textarea>
+        </div>
+        <div class="field">
+          <label>Describe que vendes o que servicio ofreces <span class="req">*</span>
+            <span class="hint">Se especifico: productos estrella, rangos de precio, categorias principales</span>
+          </label>
+          <textarea name="descripcion_producto" data-key="3" rows="4" placeholder="Ej: Vendemos lentes oftalmicos y de sol. Nuestro producto estrella son los lentes progresivos con filtro azul ($120-$280)..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Tu producto o servicio estrella<span class="hint">El que mas vendes o el que mas te gustaria vender</span></label>
+            <input type="text" name="producto_estrella" placeholder="Ej: Lentes progresivos con filtro azul">
+          </div>
+          <div class="field">
+            <label>En cuanto tiempo ve resultados el cliente?</label>
+            <input type="text" name="tiempo_resultado" placeholder="Ej: El mismo dia / en 2 semanas / al primer mes">
+          </div>
+        </div>
+        <div class="field">
+          <label>Como queda el cliente despues de comprarte?<span class="hint">La transformacion: como se siente o que logra que antes no podia</span></label>
+          <textarea name="transformacion" rows="3" placeholder="Ej: Trabaja 8 horas frente a la computadora sin dolor de cabeza y se siente comodo con como se ve..."></textarea>
+        </div>
+        <div class="field">
+          <label>Paso a paso de como se compra o se atiende<span class="hint">El proceso desde que te escriben hasta que reciben el producto</span></label>
+          <textarea name="proceso_compra" rows="3" placeholder="Ej: 1. Escribe por WhatsApp 2. Agenda examen gratis 3. Elige montura 4. Retira el mismo dia..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ELEMENTO 4: DIFERENCIALES -->
+    <div class="form-section priority" data-section="4. DIFERENCIALES — Por que a ti y no a otro" data-step="4">
+      <div class="section-header">
+        <div class="section-icon num">4</div>
+        <div>
+          <div class="element-tag">Elemento 4 de 7 · Prioridad</div>
+          <h2>Diferenciales</h2>
+          <p class="sub">Por que te comprarian a ti y no a otra persona o empresa</p>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="why-note">Sabor, experiencia, tecnologia, material, procedimiento... Aqui activamos los sesgos psicologicos (autoridad, prueba social, exclusividad, urgencia) que empujan la decision de compra.</div>
+        <div class="field">
+          <label>Que diferencia a tu negocio de la competencia? <span class="req">*</span>
+            <span class="hint">Se honesto: por que te eligen a ti y no al de al lado?</span>
+          </label>
+          <textarea name="diferenciacion" data-key="4" rows="3" placeholder="Ej: Somos la unica optica con laboratorio propio - entregamos en el mismo dia..."></textarea>
+        </div>
+        <div class="field">
+          <label>En que se apoya tu diferencial? <span class="req">*</span><span class="hint">Marca todo lo que aplique</span></label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" data-key="4" value="Sabor / calidad del producto"> Sabor / calidad del producto</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Experiencia y trayectoria"> Experiencia y trayectoria</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Tecnologia / equipos"> Tecnologia / equipos</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Material o ingredientes"> Material o ingredientes</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Procedimiento o metodo propio"> Procedimiento o metodo propio</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Rapidez / tiempo de entrega"> Rapidez / tiempo de entrega</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Atencion personalizada"> Atencion personalizada</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Precio o financiamiento"> Precio o financiamiento</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Garantia / postventa"> Garantia / postventa</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Exclusividad / edicion limitada"> Exclusividad / edicion limitada</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Autoridad: premios o certificaciones"> Autoridad: premios o certificaciones</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Prueba social: muchos clientes"> Prueba social: muchos clientes</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Ubicacion / conveniencia"> Ubicacion / conveniencia</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_diferencial" value="Otro"> Otro</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Pruebas de autoridad<span class="hint">Anos de experiencia, certificaciones, premios, cifras, marcas que representas, apariciones en medios</span></label>
+          <textarea name="autoridad" rows="3" placeholder="Ej: 12 anos en el mercado, unico distribuidor autorizado de X en Panama, +8,000 clientes atendidos, optometra colegiada..."></textarea>
+        </div>
+        <div class="field">
+          <label>Que haces tu que la competencia NO hace?<span class="hint">Lo que solo se consigue contigo</span></label>
+          <textarea name="tu_ventaja" rows="2" placeholder="Ej: Laboratorio propio, entrega el mismo dia, atencion personalizada..."></textarea>
+        </div>
+        <div class="field">
+          <label>Hay algo exclusivo, limitado o dificil de copiar?<span class="hint">Receta, patente, formula, alianza, ubicacion unica, personal especializado</span></label>
+          <textarea name="exclusividad" rows="2" placeholder="Ej: La receta es de mi abuela y solo la hacemos nosotros; somos los unicos con la maquina X en el pais..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ELEMENTO 5: TESTIMONIOS -->
+    <div class="form-section priority" data-section="5. TESTIMONIOS — Prueba y confianza" data-step="5">
+      <div class="section-header">
+        <div class="section-icon num">5</div>
+        <div>
+          <div class="element-tag">Elemento 5 de 7 · Prioridad</div>
+          <h2>Testimonios</h2>
+          <p class="sub">Que clientes pasados o casos de exito puedes mostrar para generar confianza</p>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="why-note">La prueba social es lo que hace que un desconocido confie en ti en Instagram. Un testimonio real convierte mejor que cualquier texto que escribamos nosotros.</div>
+        <div class="field">
+          <label>Tienes testimonios de clientes? <span class="req">*</span></label>
+          <select name="tiene_testimonios" data-key="5">
+            <option value="">Seleccionar...</option>
+            <option>Si, tengo varios (capturas, resenas, videos)</option>
+            <option>Si, algunos sueltos por WhatsApp</option>
+            <option>Tengo resenas en Google / Facebook</option>
+            <option>No tengo todavia, pero puedo pedirlos</option>
+            <option>No y me cuesta conseguirlos</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Pega aqui 2 o 3 testimonios reales <span class="req">*</span>
+            <span class="hint">Copia y pega textual lo que te escribieron. Si tienes capturas o videos, envialos tambien por WhatsApp</span>
+          </label>
+          <textarea name="testimonios_texto" data-key="5" rows="4" placeholder="Ej:&#10;1. 'Llevaba anos con dolores de cabeza y aqui me resolvieron en un dia' — Maria, 42 anos&#10;2. 'Los mejores precios y me atendieron super bien' — Luis&#10;3. ..."></textarea>
+        </div>
+        <div class="field">
+          <label>Tu mejor caso de exito<span class="hint">Un antes y despues concreto, con numeros si se puede</span></label>
+          <textarea name="caso_exito" rows="3" placeholder="Ej: Un cliente venia de comprar 3 pares en otro lado sin resultado; le hicimos el examen completo y hoy nos refiere a toda su familia (7 personas)..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Cifras que dan confianza<span class="hint">Clientes atendidos, anos, unidades vendidas, resenas</span></label>
+            <input type="text" name="cifras_confianza" placeholder="Ej: +8,000 clientes, 4.9 estrellas en Google (230 resenas)">
+          </div>
+          <div class="field">
+            <label>Clientes o marcas reconocidas que te compran</label>
+            <input type="text" name="clientes_reconocidos" placeholder="Ej: Empresas, influencers o negocios conocidos">
+          </div>
+        </div>
+        <div class="field">
+          <label>Puedes mostrar nombres, fotos o videos de esos clientes?<span class="hint">Necesitamos saberlo antes de usarlos en anuncios</span></label>
+          <select name="permiso_testimonios">
+            <option value="">Seleccionar...</option>
+            <option>Si, tengo permiso para mostrar todo</option>
+            <option>Si, pero solo nombre de pila</option>
+            <option>Solo texto, sin fotos ni nombres</option>
+            <option>Tengo que pedir permiso primero</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ELEMENTO 6: OBJECIONES -->
+    <div class="form-section priority" data-section="6. OBJECIONES — Los &quot;peros&quot; antes de comprar" data-step="6">
+      <div class="section-header">
+        <div class="section-icon num">6</div>
+        <div>
+          <div class="element-tag">Elemento 6 de 7 · Prioridad</div>
+          <h2>Objeciones</h2>
+          <p class="sub">Los posibles "peros" por los cuales las personas no te comprarian</p>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="why-note">Metodos de pago, envios, precio, tiempo, desconfianza. Son las preguntas puntuales que hacen justo antes de comprar: cada objecion resuelta es un anuncio o un post mas.</div>
+        <div class="field">
+          <label>Cuales son los principales "peros" que escuchas? <span class="req">*</span>
+            <span class="hint">Lo que te dicen cuando estan a punto de comprar y se frenan</span>
+          </label>
+          <textarea name="objeciones_principales" data-key="6" rows="4" placeholder="Ej: 'Esta caro', 'lo voy a pensar', 'no vivo cerca', 'no confio en comprar por Instagram', 'no aceptan tarjeta?'..."></textarea>
+        </div>
+        <div class="field">
+          <label>Preguntas que tus clientes te hacen mas seguido <span class="req">*</span>
+            <span class="hint">Lo que preguntan por WhatsApp o en persona antes de comprar</span>
+          </label>
+          <textarea name="faq_clientes" data-key="6" rows="3" placeholder="Ej: Cuanto cuesta? Hacen envios? Aceptan Yappy? Tienen garantia?..."></textarea>
+        </div>
+        <div class="field">
+          <label>Que respondes cuando te dicen "esta caro"?<span class="hint">Tu argumento real de venta frente al precio</span></label>
+          <textarea name="objecion_precio" rows="2" placeholder="Ej: Le explico que el lente dura 3 anos y incluye garantia, mientras el barato se raya en 3 meses..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Metodos de pago que aceptas</label>
+            <input type="text" name="metodos_pago" placeholder="Ej: Yappy, efectivo, tarjeta, transferencia ACH...">
+          </div>
+          <div class="field">
+            <label>Envios y entregas<span class="hint">A donde envias, costo y tiempo</span></label>
+            <input type="text" name="envios" placeholder="Ej: Todo Panama, $5, entrega en 24-48h">
+          </div>
+        </div>
+        <div class="field">
+          <label>Por que te han dicho que NO?<span class="hint">Gente que pregunto, cotizo y no compro. Que te dijeron?</span></label>
+          <textarea name="motivo_no_compra" rows="2" placeholder="Ej: Encontraron mas barato, quedaba lejos, no tenian el dinero en el momento..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ELEMENTO 7: GARANTIA -->
+    <div class="form-section priority" data-section="7. GARANTIA — Quitar el riesgo" data-step="7">
+      <div class="section-header">
+        <div class="section-icon num">7</div>
+        <div>
+          <div class="element-tag">Elemento 7 de 7 · Prioridad</div>
+          <h2>Garantia</h2>
+          <p class="sub">Que garantia le ofreces a las personas para quitarles el riesgo en el momento de la compra</p>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="why-note">Si te da miedo dar garantia, el problema no es la garantia: es la calidad del producto. La garantia es el ultimo empujon antes del "si".</div>
+        <div class="field">
+          <label>Que garantia ofreces hoy (o podrias ofrecer)? <span class="req">*</span>
+            <span class="hint">Devolucion, cambio, repeticion del servicio, satisfaccion garantizada, garantia de fabrica...</span>
+          </label>
+          <textarea name="garantia" data-key="7" rows="3" placeholder="Ej: 1 ano de garantia contra defectos de fabrica y 30 dias para cambiar la montura si no te gusta como te queda..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Tiempo de la garantia</label>
+            <input type="text" name="garantia_tiempo" placeholder="Ej: 30 dias / 6 meses / 1 ano">
+          </div>
+          <div class="field">
+            <label>Que cubre y que NO cubre</label>
+            <input type="text" name="garantia_cobertura" placeholder="Ej: Cubre defectos, no cubre golpes ni mal uso">
+          </div>
+        </div>
+        <div class="field">
+          <label>Politica de cambios y devoluciones</label>
+          <textarea name="politica_devoluciones" rows="2" placeholder="Ej: Se cambia dentro de los 15 dias con factura, no devolvemos dinero pero damos credito en tienda..."></textarea>
+        </div>
+        <div class="field">
+          <label>Que incluye tu postventa o seguimiento?<span class="hint">Ajustes, soporte, mantenimiento, acompanamiento</span></label>
+          <textarea name="postventa" rows="2" placeholder="Ej: Ajustes de montura gratis de por vida, limpieza gratuita cada mes..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDENTIDAD VISUAL -->
     <div class="form-section" data-section="Identidad Visual">
       <div class="section-header">
         <div class="section-icon purple">&#9670;</div>
-        <div><h2>Identidad Visual</h2><p class="sub">Colores, tipografia y estilo grafico de tu marca</p></div>
+        <div><h2>Identidad Visual</h2><p class="sub">Logo, colores, tipografia y estilo grafico de tu marca</p></div>
       </div>
       <div class="field-group">
+        <div class="field" data-logo-field>
+          <label>Sube tu logo<span class="hint">PNG con fondo transparente, JPG, SVG o WEBP (maximo 8 MB). Si solo lo tienes en PDF o AI, envialo por WhatsApp</span></label>
+          <label class="logo-drop" id="logoDrop">
+            <input type="file" id="logoInput" name="logo" accept="image/png,image/jpeg,image/jpg,image/svg+xml,image/webp">
+            <span class="logo-preview" id="logoPreview"><span class="ph">&#8679;</span></span>
+            <span class="logo-info" id="logoInfo">
+              <strong>Haz clic o arrastra tu logo aqui</strong>
+              <span>Se incluye en el PDF que descargas al final</span>
+            </span>
+            <button type="button" class="logo-remove" id="logoRemove" style="display:none;">Quitar</button>
+          </label>
+        </div>
         <div class="field">
-          <label>Tienes logo? <span class="req">*</span><span class="hint">Si si, envialo por WhatsApp en la mejor calidad que tengas (PNG o PDF)</span></label>
+          <label>En que formatos tienes el logo?<span class="hint">Mientras mas formatos, mejor calidad en los anuncios</span></label>
           <select name="tiene_logo">
             <option value="">Seleccionar...</option>
-            <option>Si, tengo logo</option>
+            <option>Tengo el logo en vector (AI, SVG, EPS o PDF)</option>
+            <option>Solo tengo PNG / JPG en buena calidad</option>
+            <option>Solo tengo una imagen de baja calidad</option>
             <option>Esta en proceso</option>
-            <option>No, necesito uno</option>
+            <option>No tengo, necesito uno</option>
           </select>
         </div>
         <div class="field">
@@ -536,7 +911,7 @@
       </div>
     </div>
 
-    <!-- 5. VOZ Y TONO -->
+    <!-- VOZ Y TONO -->
     <div class="form-section" data-section="Voz y Tono de Marca">
       <div class="section-header">
         <div class="section-icon orange">&#9998;</div>
@@ -568,7 +943,40 @@
       </div>
     </div>
 
-    <!-- 6. COMPETENCIA -->
+    <!-- PRECIOS Y CANALES -->
+    <div class="form-section" data-section="Precios y Canales de Venta">
+      <div class="section-header">
+        <div class="section-icon blue">&#9880;</div>
+        <div><h2>Precios y Canales de Venta</h2><p class="sub">Cuanto cuesta y por donde se compra</p></div>
+      </div>
+      <div class="field-group">
+        <div class="field">
+          <label>Rango de precios<span class="hint">Precio mas bajo y mas alto que manejas</span></label>
+          <input type="text" name="rango_precios" placeholder="Ej: $15 - $500">
+        </div>
+        <div class="field">
+          <label>Ticket promedio de compra<span class="hint">Cuanto gasta en promedio un cliente</span></label>
+          <input type="text" name="ticket_promedio" placeholder="Ej: $85 por compra">
+        </div>
+        <div class="field">
+          <label>Donde vendes hoy?</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item"><input type="checkbox" name="canal_venta" value="Tienda fisica"> Tienda fisica</label>
+            <label class="checkbox-item"><input type="checkbox" name="canal_venta" value="WhatsApp"> WhatsApp</label>
+            <label class="checkbox-item"><input type="checkbox" name="canal_venta" value="Instagram DM"> Instagram DM</label>
+            <label class="checkbox-item"><input type="checkbox" name="canal_venta" value="Sitio web / e-commerce"> Sitio web / e-commerce</label>
+            <label class="checkbox-item"><input type="checkbox" name="canal_venta" value="Delivery apps"> Delivery apps</label>
+            <label class="checkbox-item"><input type="checkbox" name="canal_venta" value="Otro"> Otro</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Promociones o financiamiento que ofreces<span class="hint">Descuentos, cuotas, combos, programa de referidos</span></label>
+          <textarea name="promociones" rows="2" placeholder="Ej: 10% en la segunda compra, pago en 3 cuotas sin interes..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPETENCIA -->
     <div class="form-section" data-section="Competencia">
       <div class="section-header">
         <div class="section-icon red">&#9878;</div>
@@ -583,14 +991,10 @@
           <label>Que hacen ellos que tu NO haces (y te gustaria)?</label>
           <textarea name="competencia_ventaja" rows="2" placeholder="Ej: Publican todos los dias en Instagram, tienen tienda online..."></textarea>
         </div>
-        <div class="field">
-          <label>Que haces tu que ellos NO hacen?</label>
-          <textarea name="tu_ventaja" rows="2" placeholder="Ej: Laboratorio propio, entrega el mismo dia, atencion personalizada..."></textarea>
-        </div>
       </div>
     </div>
 
-    <!-- 7. MARKETING ACTUAL -->
+    <!-- MARKETING ACTUAL -->
     <div class="form-section" data-section="Marketing Actual y Objetivos">
       <div class="section-header">
         <div class="section-icon blue">&#9889;</div>
@@ -631,14 +1035,10 @@
           <label>Tu objetivo principal con este servicio <span class="req">*</span><span class="hint">Que seria un "exito" para ti en los proximos 3 meses?</span></label>
           <textarea name="objetivo" rows="3" placeholder="Ej: Que me lleguen al menos 20 mensajes de WhatsApp al mes de gente interesada..."></textarea>
         </div>
-        <div class="field">
-          <label>Preguntas que tus clientes te hacen mas seguido<span class="hint">Lo que preguntan por WhatsApp o en persona antes de comprar</span></label>
-          <textarea name="faq_clientes" rows="3" placeholder="Ej: Cuanto cuesta? Hacen envios? Aceptan Yappy? Tienen garantia?..."></textarea>
-        </div>
       </div>
     </div>
 
-    <!-- 8. EXTRA -->
+    <!-- EXTRA -->
     <div class="form-section" data-section="Informacion Adicional">
       <div class="section-header">
         <div class="section-icon green">&#10003;</div>
@@ -663,7 +1063,7 @@
     <!-- Submit -->
     <div class="submit-section">
       <button type="button" class="submit-btn" onclick="generatePDF()">Descargar PDF</button>
-      <p class="submit-note">Al hacer clic se genera un PDF con tus respuestas.<br>Guardalo con "Guardar como PDF" y envialo a Juancito Ads por WhatsApp o email.</p>
+      <p class="submit-note">Al hacer clic se genera un PDF con tus respuestas (con tu logo, si lo subiste).<br>Guardalo con "Guardar como PDF" y envialo a Juancito Ads por WhatsApp o email.</p>
     </div>
 
   </form>
@@ -672,6 +1072,139 @@
 <div class="toast" id="toast"></div>
 
 <script>
+/* ---------- Logo ---------- */
+var LOGO = { dataURL: '', name: '', size: 0 };
+var MAX_LOGO_BYTES = 8 * 1024 * 1024;
+
+function initLogo() {
+  var input = document.getElementById('logoInput');
+  var drop = document.getElementById('logoDrop');
+  var removeBtn = document.getElementById('logoRemove');
+  if (!input || !drop) return;
+
+  input.addEventListener('change', function() {
+    if (input.files && input.files[0]) handleLogoFile(input.files[0]);
+  });
+
+  ['dragenter', 'dragover'].forEach(function(evt) {
+    drop.addEventListener(evt, function(e) {
+      e.preventDefault(); e.stopPropagation();
+      drop.classList.add('dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function(evt) {
+    drop.addEventListener(evt, function(e) {
+      e.preventDefault(); e.stopPropagation();
+      drop.classList.remove('dragover');
+    });
+  });
+  drop.addEventListener('drop', function(e) {
+    var files = e.dataTransfer && e.dataTransfer.files;
+    if (files && files[0]) handleLogoFile(files[0]);
+  });
+
+  removeBtn.addEventListener('click', function(e) {
+    e.preventDefault(); e.stopPropagation();
+    clearLogo();
+  });
+}
+
+function handleLogoFile(file) {
+  if (!/^image\/(png|jpe?g|svg\+xml|webp)$/.test(file.type)) {
+    showToast('Formato no valido. Usa PNG, JPG, SVG o WEBP', '#FF6B6B');
+    return;
+  }
+  if (file.size > MAX_LOGO_BYTES) {
+    showToast('El logo pesa mas de 8 MB. Sube una version mas liviana', '#FF6B6B');
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    LOGO.dataURL = ev.target.result;
+    LOGO.name = file.name;
+    LOGO.size = file.size;
+    renderLogo();
+    showToast('Logo cargado — se incluira en el PDF', '#4ECB71');
+  };
+  reader.onerror = function() { showToast('No se pudo leer el archivo', '#FF6B6B'); };
+  reader.readAsDataURL(file);
+}
+
+function renderLogo() {
+  var preview = document.getElementById('logoPreview');
+  var info = document.getElementById('logoInfo');
+  var removeBtn = document.getElementById('logoRemove');
+  if (LOGO.dataURL) {
+    preview.innerHTML = '<img src="' + LOGO.dataURL + '" alt="Logo">';
+    info.innerHTML = '<strong>' + esc(LOGO.name) + '</strong><span>' +
+      Math.max(1, Math.round(LOGO.size / 1024)) + ' KB — haz clic para cambiarlo</span>';
+    removeBtn.style.display = '';
+  } else {
+    preview.innerHTML = '<span class="ph">&#8679;</span>';
+    info.innerHTML = '<strong>Haz clic o arrastra tu logo aqui</strong>' +
+      '<span>Se incluye en el PDF que descargas al final</span>';
+    removeBtn.style.display = 'none';
+  }
+}
+
+function clearLogo() {
+  LOGO = { dataURL: '', name: '', size: 0 };
+  var input = document.getElementById('logoInput');
+  if (input) input.value = '';
+  renderLogo();
+}
+
+/* ---------- Progreso de los 7 elementos ---------- */
+function isFilled(el) {
+  if (el.type === 'checkbox') {
+    var group = document.querySelectorAll('input[type="checkbox"][name="' + el.name + '"]');
+    for (var i = 0; i < group.length; i++) { if (group[i].checked) return true; }
+    return false;
+  }
+  return !!el.value.trim();
+}
+
+function missingKeyFields() {
+  var missing = [];
+  document.querySelectorAll('.form-section.priority [data-key]').forEach(function(el) {
+    if (!isFilled(el)) missing.push(el);
+  });
+  return missing;
+}
+
+function updateProgress() {
+  var done = 0;
+  document.querySelectorAll('.form-section.priority').forEach(function(section) {
+    var keys = section.querySelectorAll('[data-key]');
+    var complete = keys.length > 0;
+    keys.forEach(function(el) { if (!isFilled(el)) complete = false; });
+    var step = document.querySelector('.priority-step[data-step="' + section.dataset.step + '"]');
+    if (step) step.classList.toggle('done', complete);
+    if (complete) done++;
+  });
+  var counter = document.getElementById('priorityCount');
+  if (counter) {
+    counter.innerHTML = 'Elementos completos: <strong>' + done + ' de 7</strong>' +
+      (done === 7 ? ' — listo para crear campanas' : '');
+  }
+}
+
+function initForm() {
+  var form = document.getElementById('onboardingForm');
+  form.addEventListener('input', function(e) {
+    var field = e.target.closest('.field');
+    if (field) field.classList.remove('missing');
+    updateProgress();
+  });
+  form.addEventListener('change', function(e) {
+    var field = e.target.closest('.field');
+    if (field) field.classList.remove('missing');
+    updateProgress();
+  });
+  updateProgress();
+}
+
+/* ---------- Datos del formulario ---------- */
 function getFormData() {
   var data = [];
   var sections = document.querySelectorAll('.form-section');
@@ -685,6 +1218,12 @@ function getFormData() {
       var hints = labelClone.querySelectorAll('.hint, .req');
       hints.forEach(function(h) { h.remove(); });
       var label = labelClone.textContent.trim();
+      if (field.hasAttribute('data-logo-field')) {
+        if (LOGO.dataURL) {
+          fields.push({ label: 'Logo de la marca', value: '__logo__', src: LOGO.dataURL, fileName: LOGO.name });
+        }
+        return;
+      }
       var input = field.querySelector('input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"]');
       var textarea = field.querySelector('textarea');
       var select = field.querySelector('select');
@@ -721,7 +1260,7 @@ function getFormData() {
         fields.push({ label: 'Colores de marca', value: '__colors__', colors: colors });
       }
     }
-    if (fields.length > 0) data.push({ sectionName: sectionName, fields: fields });
+    if (fields.length > 0) data.push({ sectionName: sectionName, fields: fields, priority: section.classList.contains('priority') });
   });
   return data;
 }
@@ -732,7 +1271,25 @@ function esc(s) {
   return d.innerHTML;
 }
 
+/* ---------- PDF ---------- */
+var forcedGenerate = false;
+
 function generatePDF() {
+  var pending = missingKeyFields();
+  if (pending.length > 0 && !forcedGenerate) {
+    document.querySelectorAll('.field.missing').forEach(function(f) { f.classList.remove('missing'); });
+    pending.forEach(function(el) {
+      var field = el.closest('.field');
+      if (field) field.classList.add('missing');
+    });
+    var firstField = pending[0].closest('.field');
+    if (firstField) firstField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    forcedGenerate = true;
+    showToast('Faltan ' + pending.length + ' datos prioritarios. Completalos o vuelve a hacer clic para descargar igual', '#FF6B6B');
+    return;
+  }
+  forcedGenerate = false;
+
   var data = getFormData();
   var nameInput = document.querySelector('[name="nombre_negocio"]');
   var businessName = (nameInput && nameInput.value.trim()) || 'Cliente';
@@ -758,6 +1315,12 @@ function generatePDF() {
         fieldsHTML += '<div style="margin-bottom:16px;">' +
           '<div style="font-size:11px;font-weight:700;color:#1A7CE0;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">' + esc(f.label) + '</div>' +
           swatches + '</div>';
+      } else if (f.value === '__logo__' && f.src) {
+        fieldsHTML += '<div style="margin-bottom:16px;">' +
+          '<div style="font-size:11px;font-weight:700;color:#1A7CE0;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">' + esc(f.label) + '</div>' +
+          '<div style="display:inline-block;border:1px solid #ddd;border-radius:8px;padding:12px;background:#fff;">' +
+          '<img src="' + f.src + '" alt="Logo" style="max-width:220px;max-height:110px;display:block;"></div>' +
+          '<div style="font-size:11px;color:#888;margin-top:5px;">Archivo: ' + esc(f.fileName || '') + '</div></div>';
       } else {
         fieldsHTML += '<div style="margin-bottom:16px;">' +
           '<div style="font-size:11px;font-weight:700;color:#1A7CE0;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">' + esc(f.label) + '</div>' +
@@ -765,10 +1328,17 @@ function generatePDF() {
           '</div>';
       }
     });
+    var titleColor = section.priority ? '#B8760A' : '#050D1F';
+    var titleBorder = section.priority ? '#F5A623' : '#1E90FF';
+    var tag = section.priority ? '<span style="font-size:9px;font-weight:800;letter-spacing:0.1em;color:#B8760A;background:#FDF0D5;border-radius:20px;padding:2px 8px;margin-left:8px;vertical-align:middle;">PRIORIDAD</span>' : '';
     sectionsHTML += '<div style="margin-bottom:28px;page-break-inside:avoid;">' +
-      '<div style="font-size:16px;font-weight:800;color:#050D1F;border-bottom:2px solid #1E90FF;padding-bottom:8px;margin-bottom:16px;font-family:Inter,system-ui,sans-serif;">' + esc(section.sectionName) + '</div>' +
+      '<div style="font-size:16px;font-weight:800;color:' + titleColor + ';border-bottom:2px solid ' + titleBorder + ';padding-bottom:8px;margin-bottom:16px;font-family:Inter,system-ui,sans-serif;">' + esc(section.sectionName) + tag + '</div>' +
       fieldsHTML + '</div>';
   });
+
+  var headerLogo = LOGO.dataURL
+    ? '<img src="' + LOGO.dataURL + '" alt="Logo" style="max-height:56px;max-width:150px;display:block;margin-left:auto;margin-bottom:8px;">'
+    : '';
 
   var pdfHTML = '<!DOCTYPE html><html><head><meta charset="utf-8">' +
     '<title>Onboarding ' + esc(businessName) + ' — Juancito Ads</title>' +
@@ -781,7 +1351,8 @@ function generatePDF() {
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #050D1F;padding-bottom:20px;margin-bottom:32px;">' +
     '<div><div style="font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:26px;color:#050D1F;letter-spacing:-0.02em;">JUANCITO<span style="color:#F5A623;"> ADS</span></div>' +
     '<div style="font-size:11px;color:#666;margin-top:4px;letter-spacing:0.04em;">FORMULARIO DE ONBOARDING</div></div>' +
-    '<div style="text-align:right;"><div style="font-size:20px;font-weight:800;color:#050D1F;font-family:Inter,system-ui,sans-serif;">' + esc(businessName) + '</div>' +
+    '<div style="text-align:right;">' + headerLogo +
+    '<div style="font-size:20px;font-weight:800;color:#050D1F;font-family:Inter,system-ui,sans-serif;">' + esc(businessName) + '</div>' +
     '<div style="font-size:12px;color:#888;margin-top:4px;">' + esc(today) + '</div></div></div>' +
     sectionsHTML +
     '<div style="border-top:2px solid #050D1F;padding-top:16px;margin-top:40px;display:flex;justify-content:space-between;align-items:center;">' +
@@ -811,6 +1382,9 @@ function showToast(msg, color) {
   toast.classList.add('visible');
   setTimeout(function() { toast.classList.remove('visible'); }, 3500);
 }
+
+initLogo();
+initForm();
 </script>
 
 </body>
