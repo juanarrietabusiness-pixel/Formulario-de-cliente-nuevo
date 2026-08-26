@@ -179,8 +179,9 @@
   .checkbox-grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px;
   }
-  .checkbox-item {
+  .checkbox-item, .field label.checkbox-item {
     display: flex; align-items: center; gap: 8px; font-size: 13px;
+    font-weight: 400; text-transform: none; letter-spacing: 0;
     color: var(--text-secondary); cursor: pointer; padding: 8px 12px;
     border-radius: var(--radius); border: 1px solid transparent;
     transition: background 0.12s, border-color 0.12s;
@@ -191,7 +192,7 @@
   }
 
   .color-row {
-    display: grid; grid-template-columns: 48px 1fr 100px 1fr;
+    display: grid; grid-template-columns: 48px 1fr 1fr;
     gap: 8px; align-items: end; padding: 10px 0;
     border-bottom: 1px solid var(--border);
   }
@@ -325,6 +326,45 @@
   }
   .logo-remove:hover { border-color: var(--red); color: var(--red); }
 
+  /* ---- Botones de descarga y envio ---- */
+  .btn-row {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  }
+  .submit-btn.blue { background: var(--blue); color: #FFFFFF; }
+  .submit-btn.blue:hover { background: #3FA0FF; }
+  .submit-btn.ghost {
+    background: transparent; color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  .submit-btn.ghost:hover { border-color: var(--border-focus); color: var(--text); }
+  @media (max-width: 560px) {
+    .btn-row { flex-direction: column; }
+    .submit-btn { width: 100%; padding: 14px 20px; }
+  }
+
+  .save-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; flex-wrap: wrap; margin-top: 18px;
+  }
+  .save-note { font-size: 11px; color: var(--text-muted); transition: color 0.2s; }
+  .save-note.saved { color: var(--green); }
+  .link-btn {
+    background: none; border: none; padding: 0;
+    font-family: inherit; font-size: 11px; color: var(--text-muted);
+    text-decoration: underline; cursor: pointer;
+  }
+  .link-btn:hover { color: var(--red); }
+
+  .mini-btn {
+    align-self: flex-start;
+    font-family: inherit; font-size: 12px; font-weight: 700;
+    color: var(--blue); background: var(--blue-dim);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 7px 14px; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .mini-btn:hover { border-color: var(--border-focus); }
+
   @media print { .page { display: none; } }
 </style>
 </head>
@@ -334,7 +374,7 @@
   <header class="header">
     <div class="header-badge">Juancito Ads</div>
     <h1>Formulario de <span>Onboarding</span></h1>
-    <p>Completa esta ficha con la informacion de tu marca. Las 7 secciones marcadas como <strong>PRIORIDAD</strong> son los 7 elementos de cualquier venta: sin ellos no podemos escribir los anuncios ni armar las campanas de Meta Ads. Todo lo demas suma, pero eso es lo indispensable.</p>
+    <p>Completa esta ficha con la informacion de tu marca. Las 7 secciones marcadas como <strong>PRIORIDAD</strong> son los 7 elementos de cualquier venta: sin ellos no podemos escribir los anuncios ni armar las campanas de Meta Ads. Ningun campo es obligatorio y tus respuestas se guardan solas mientras escribes.</p>
   </header>
 
   <form id="onboardingForm">
@@ -343,7 +383,7 @@
     <div class="form-section" data-section="Datos del Negocio">
       <div class="section-header">
         <div class="section-icon orange">&#9733;</div>
-        <div><h2>Datos del Negocio</h2><p class="sub">Informacion basica de tu empresa</p></div>
+        <div><h2>Datos del Negocio</h2><p class="sub">Informacion basica y que vendes</p></div>
       </div>
       <div class="field-group">
         <div class="field-row">
@@ -364,6 +404,22 @@
           <div class="field">
             <label>Ubicacion / mercado</label>
             <input type="text" name="ubicacion" placeholder="Ej: Ciudad de Panama, 2 sucursales">
+          </div>
+        </div>
+        <div class="field">
+          <label>Que productos o servicios vendes? <span class="req">*</span>
+            <span class="hint">Tus principales, con precio si puedes. Se especifico: categorias, presentaciones, rangos</span>
+          </label>
+          <textarea name="descripcion_producto" rows="4" placeholder="Ej:&#10;1. Lentes oftalmicos con filtro azul ($120-$280)&#10;2. Lentes de sol de marca ($90-$350)&#10;3. Examen de vista ($25, gratis con la compra)"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Tu producto o servicio MAS VENDIDO<span class="hint">El que mas sale y con el que atraes al cliente nuevo</span></label>
+            <input type="text" name="producto_estrella" placeholder="Ej: Lentes progresivos con filtro azul">
+          </div>
+          <div class="field">
+            <label>Antiguedad del negocio</label>
+            <input type="text" name="antiguedad" placeholder="Ej: 3 anos, desde 2021...">
           </div>
         </div>
         <div class="field-row">
@@ -390,22 +446,9 @@
           <label>Otras redes sociales<span class="hint">TikTok, Facebook, LinkedIn, YouTube — pega los links</span></label>
           <textarea name="otras_redes" rows="2" placeholder="TikTok: @... / Facebook: ..."></textarea>
         </div>
-        <div class="field-row">
-          <div class="field">
-            <label>Antiguedad del negocio</label>
-            <input type="text" name="antiguedad" placeholder="Ej: 3 anos, desde 2021...">
-          </div>
-          <div class="field">
-            <label>Cantidad de empleados</label>
-            <select name="empleados">
-              <option value="">Seleccionar...</option>
-              <option>Solo yo</option>
-              <option>2-5 personas</option>
-              <option>6-15 personas</option>
-              <option>16-50 personas</option>
-              <option>Mas de 50</option>
-            </select>
-          </div>
+        <div class="field">
+          <label>Quien atiende los mensajes y en que horario?<span class="hint">Quien responde WhatsApp e Instagram, y a que horas</span></label>
+          <input type="text" name="quien_atiende" placeholder="Ej: Yo mismo, de 9am a 6pm de lunes a sabado">
         </div>
       </div>
     </div>
@@ -495,36 +538,15 @@
           <h4>Perfil de cliente tipo A — tu cliente ideal</h4>
           <div class="field-group">
             <div class="field">
-              <label>Describe a tu mejor cliente<span class="hint">Piensa en una persona real que te compra seguido. Quien es? A que se dedica?</span></label>
+              <label>Describe a tu mejor cliente<span class="hint">Piensa en una persona real que te compra seguido. Quien es? A que se dedica? Como vive?</span></label>
               <textarea name="persona_a_desc" rows="3" placeholder="Ej: Mujer de 35 anos, mama profesional, vive en Costa del Este, busca calidad y conveniencia..."></textarea>
-            </div>
-            <div class="field">
-              <label>Que problema le resuelves a esa persona?</label>
-              <input type="text" name="persona_a_problema" placeholder="Ej: No tiene tiempo de ir a 5 tiendas a comparar lentes">
-            </div>
-            <div class="field">
-              <label>Que la convence de comprarte a ti?</label>
-              <input type="text" name="persona_a_convence" placeholder="Ej: Rapidez de entrega, que le expliquen sin tecnicismos">
             </div>
           </div>
         </div>
 
-        <div class="persona-card">
-          <h4>Perfil de cliente tipo B — tu segundo publico</h4>
-          <div class="field-group">
-            <div class="field">
-              <label>Describe a este segundo tipo de cliente<span class="hint">Si solo tienes un tipo de cliente, dejalo en blanco</span></label>
-              <textarea name="persona_b_desc" rows="3" placeholder="Ej: Hombre de 50+, empresario, viene referido, compra gama alta..."></textarea>
-            </div>
-            <div class="field">
-              <label>Que problema le resuelves?</label>
-              <input type="text" name="persona_b_problema" placeholder="Ej: Necesita lentes urgentes y no quiere esperar una semana">
-            </div>
-            <div class="field">
-              <label>Que lo convence de comprarte a ti?</label>
-              <input type="text" name="persona_b_convence" placeholder="Ej: Garantia, marcas reconocidas, atencion personalizada">
-            </div>
-          </div>
+        <div class="field">
+          <label>Tienes un segundo tipo de cliente? Describelo<span class="hint">Si solo tienes un tipo de cliente, dejalo en blanco</span></label>
+          <textarea name="persona_b_desc" rows="3" placeholder="Ej: Hombre de 50+, empresario, viene referido, compra gama alta y decide rapido..."></textarea>
         </div>
 
         <div class="field">
@@ -575,10 +597,6 @@
           <label>Que le pasa si NO resuelve ese problema?<span class="hint">La consecuencia real: dinero perdido, tiempo, salud, imagen, estres</span></label>
           <textarea name="problema_consecuencia" rows="3" placeholder="Ej: Sigue con dolores de cabeza, baja su rendimiento en el trabajo y termina gastando el doble en 6 meses..."></textarea>
         </div>
-        <div class="field">
-          <label>Problemas secundarios<span class="hint">Otros dolores mas pequenos que tambien resuelves</span></label>
-          <textarea name="problemas_secundarios" rows="2" placeholder="Ej: No saben que montura les queda, no quieren esperar una semana, no manejan al centro..."></textarea>
-        </div>
       </div>
     </div>
 
@@ -601,28 +619,12 @@
           <textarea name="solucion_problema" data-key="3" rows="4" placeholder="Ej: Hacemos el examen de vista gratis con optometra certificado y montamos el lente en nuestro laboratorio el mismo dia, asi el cliente sale viendo bien y sin dolores de cabeza..."></textarea>
         </div>
         <div class="field">
-          <label>Describe que vendes o que servicio ofreces <span class="req">*</span>
-            <span class="hint">Se especifico: productos estrella, rangos de precio, categorias principales</span>
-          </label>
-          <textarea name="descripcion_producto" data-key="3" rows="4" placeholder="Ej: Vendemos lentes oftalmicos y de sol. Nuestro producto estrella son los lentes progresivos con filtro azul ($120-$280)..."></textarea>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label>Tu producto o servicio estrella<span class="hint">El que mas vendes o el que mas te gustaria vender</span></label>
-            <input type="text" name="producto_estrella" placeholder="Ej: Lentes progresivos con filtro azul">
-          </div>
-          <div class="field">
-            <label>En cuanto tiempo ve resultados el cliente?</label>
-            <input type="text" name="tiempo_resultado" placeholder="Ej: El mismo dia / en 2 semanas / al primer mes">
-          </div>
-        </div>
-        <div class="field">
           <label>Como queda el cliente despues de comprarte?<span class="hint">La transformacion: como se siente o que logra que antes no podia</span></label>
           <textarea name="transformacion" rows="3" placeholder="Ej: Trabaja 8 horas frente a la computadora sin dolor de cabeza y se siente comodo con como se ve..."></textarea>
         </div>
         <div class="field">
-          <label>Paso a paso de como se compra o se atiende<span class="hint">El proceso desde que te escriben hasta que reciben el producto</span></label>
-          <textarea name="proceso_compra" rows="3" placeholder="Ej: 1. Escribe por WhatsApp 2. Agenda examen gratis 3. Elige montura 4. Retira el mismo dia..."></textarea>
+          <label>En cuanto tiempo ve resultados el cliente?</label>
+          <input type="text" name="tiempo_resultado" placeholder="Ej: El mismo dia / en 2 semanas / al primer mes">
         </div>
       </div>
     </div>
@@ -712,15 +714,9 @@
           <label>Tu mejor caso de exito<span class="hint">Un antes y despues concreto, con numeros si se puede</span></label>
           <textarea name="caso_exito" rows="3" placeholder="Ej: Un cliente venia de comprar 3 pares en otro lado sin resultado; le hicimos el examen completo y hoy nos refiere a toda su familia (7 personas)..."></textarea>
         </div>
-        <div class="field-row">
-          <div class="field">
-            <label>Cifras que dan confianza<span class="hint">Clientes atendidos, anos, unidades vendidas, resenas</span></label>
-            <input type="text" name="cifras_confianza" placeholder="Ej: +8,000 clientes, 4.9 estrellas en Google (230 resenas)">
-          </div>
-          <div class="field">
-            <label>Clientes o marcas reconocidas que te compran</label>
-            <input type="text" name="clientes_reconocidos" placeholder="Ej: Empresas, influencers o negocios conocidos">
-          </div>
+        <div class="field">
+          <label>Cifras que dan confianza<span class="hint">Clientes atendidos, anos, unidades vendidas, resenas, clientes reconocidos</span></label>
+          <input type="text" name="cifras_confianza" placeholder="Ej: +8,000 clientes, 4.9 estrellas en Google (230 resenas)">
         </div>
         <div class="field">
           <label>Puedes mostrar nombres, fotos o videos de esos clientes?<span class="hint">Necesitamos saberlo antes de usarlos en anuncios</span></label>
@@ -736,20 +732,20 @@
     </div>
 
     <!-- ELEMENTO 6: OBJECIONES -->
-    <div class="form-section priority" data-section="6. OBJECIONES — Los &quot;peros&quot; antes de comprar" data-step="6">
+    <div class="form-section priority" data-section="6. OBJECIONES — Que impide que te compren" data-step="6">
       <div class="section-header">
         <div class="section-icon num">6</div>
         <div>
           <div class="element-tag">Elemento 6 de 7 · Prioridad</div>
           <h2>Objeciones</h2>
-          <p class="sub">Los posibles "peros" por los cuales las personas no te comprarian</p>
+          <p class="sub">Lo que frena a la gente justo antes de comprarte</p>
         </div>
       </div>
       <div class="field-group">
         <div class="why-note">Metodos de pago, envios, precio, tiempo, desconfianza. Son las preguntas puntuales que hacen justo antes de comprar: cada objecion resuelta es un anuncio o un post mas.</div>
         <div class="field">
-          <label>Cuales son los principales "peros" que escuchas? <span class="req">*</span>
-            <span class="hint">Lo que te dicen cuando estan a punto de comprar y se frenan</span>
+          <label>Que ha impedido que te compren? <span class="req">*</span>
+            <span class="hint">Los "peros": lo que te dicen cuando estan a punto de comprar y se frenan, o por lo que cotizan y no vuelven</span>
           </label>
           <textarea name="objeciones_principales" data-key="6" rows="4" placeholder="Ej: 'Esta caro', 'lo voy a pensar', 'no vivo cerca', 'no confio en comprar por Instagram', 'no aceptan tarjeta?'..."></textarea>
         </div>
@@ -773,10 +769,6 @@
             <input type="text" name="envios" placeholder="Ej: Todo Panama, $5, entrega en 24-48h">
           </div>
         </div>
-        <div class="field">
-          <label>Por que te han dicho que NO?<span class="hint">Gente que pregunto, cotizo y no compro. Que te dijeron?</span></label>
-          <textarea name="motivo_no_compra" rows="2" placeholder="Ej: Encontraron mas barato, quedaba lejos, no tenian el dinero en el momento..."></textarea>
-        </div>
       </div>
     </div>
 
@@ -794,19 +786,13 @@
         <div class="why-note">Si te da miedo dar garantia, el problema no es la garantia: es la calidad del producto. La garantia es el ultimo empujon antes del "si".</div>
         <div class="field">
           <label>Que garantia ofreces hoy (o podrias ofrecer)? <span class="req">*</span>
-            <span class="hint">Devolucion, cambio, repeticion del servicio, satisfaccion garantizada, garantia de fabrica...</span>
+            <span class="hint">Devolucion, cambio, repeticion del servicio, satisfaccion garantizada, garantia de fabrica. Di tambien que cubre y que NO cubre</span>
           </label>
-          <textarea name="garantia" data-key="7" rows="3" placeholder="Ej: 1 ano de garantia contra defectos de fabrica y 30 dias para cambiar la montura si no te gusta como te queda..."></textarea>
+          <textarea name="garantia" data-key="7" rows="4" placeholder="Ej: 1 ano de garantia contra defectos de fabrica y 30 dias para cambiar la montura si no te gusta como te queda. No cubre golpes ni mal uso..."></textarea>
         </div>
-        <div class="field-row">
-          <div class="field">
-            <label>Tiempo de la garantia</label>
-            <input type="text" name="garantia_tiempo" placeholder="Ej: 30 dias / 6 meses / 1 ano">
-          </div>
-          <div class="field">
-            <label>Que cubre y que NO cubre</label>
-            <input type="text" name="garantia_cobertura" placeholder="Ej: Cubre defectos, no cubre golpes ni mal uso">
-          </div>
+        <div class="field">
+          <label>Tiempo de la garantia</label>
+          <input type="text" name="garantia_tiempo" placeholder="Ej: 30 dias / 6 meses / 1 ano">
         </div>
         <div class="field">
           <label>Politica de cambios y devoluciones</label>
@@ -815,6 +801,65 @@
         <div class="field">
           <label>Que incluye tu postventa o seguimiento?<span class="hint">Ajustes, soporte, mantenimiento, acompanamiento</span></label>
           <textarea name="postventa" rows="2" placeholder="Ej: Ajustes de montura gratis de por vida, limpieza gratuita cada mes..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROCESO DE VENTA Y CIERRE -->
+    <div class="form-section" data-section="Proceso de Venta y Cierre">
+      <div class="section-header">
+        <div class="section-icon green">&#10132;</div>
+        <div><h2>Proceso de Venta y Cierre</h2><p class="sub">Que pasa desde que te contactan hasta que te compran</p></div>
+      </div>
+      <div class="field-group">
+        <div class="why-note">Esto define el objetivo de la campana en Meta: mensajes a WhatsApp, formulario, visitas al local o ventas en la web. Y nos dice cuanta pauta aguanta tu operacion.</div>
+        <div class="field">
+          <label>Paso a paso desde el primer contacto hasta el cierre <span class="req">*</span>
+            <span class="hint">Como es hoy, en la vida real, aunque no sea perfecto</span>
+          </label>
+          <textarea name="proceso_venta" rows="4" placeholder="Ej:&#10;1. Me escriben por WhatsApp o Instagram&#10;2. Les paso precios y fotos&#10;3. Agendan el examen de vista&#10;4. Vienen al local, eligen montura y pagan"></textarea>
+        </div>
+        <div class="field">
+          <label>Como cierras normalmente la venta? <span class="req">*</span><span class="hint">Marca por donde se concreta el pago o el compromiso</span></label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item"><input type="checkbox" name="forma_cierre" value="Por WhatsApp"> Por WhatsApp</label>
+            <label class="checkbox-item"><input type="checkbox" name="forma_cierre" value="Por llamada telefonica"> Por llamada telefonica</label>
+            <label class="checkbox-item"><input type="checkbox" name="forma_cierre" value="En el local / presencial"> En el local / presencial</label>
+            <label class="checkbox-item"><input type="checkbox" name="forma_cierre" value="Con cotizacion por email"> Con cotizacion por email</label>
+            <label class="checkbox-item"><input type="checkbox" name="forma_cierre" value="Reunion o demostracion"> Reunion o demostracion</label>
+            <label class="checkbox-item"><input type="checkbox" name="forma_cierre" value="Pago en linea / web"> Pago en linea / web</label>
+            <label class="checkbox-item"><input type="checkbox" name="forma_cierre" value="Visita a domicilio"> Visita a domicilio</label>
+            <label class="checkbox-item"><input type="checkbox" name="forma_cierre" value="Otro"> Otro</label>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Cuanto tarda ese proceso normalmente?</label>
+            <select name="duracion_ciclo">
+              <option value="">Seleccionar...</option>
+              <option>El mismo dia</option>
+              <option>2 a 3 dias</option>
+              <option>Alrededor de una semana</option>
+              <option>2 a 4 semanas</option>
+              <option>Mas de un mes</option>
+              <option>Varia mucho</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>En cuanto tiempo respondes un mensaje?<span class="hint">Se honesto: esto define si la pauta rinde o se pierde</span></label>
+            <select name="tiempo_respuesta">
+              <option value="">Seleccionar...</option>
+              <option>En minutos</option>
+              <option>En menos de 1 hora</option>
+              <option>El mismo dia</option>
+              <option>Al dia siguiente</option>
+              <option>A veces se me pasan mensajes</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Cuantos clientes nuevos puedes atender al mes sin colapsar?<span class="hint">Para dimensionar la inversion y no generar mas mensajes de los que puedes responder</span></label>
+          <input type="text" name="capacidad_mes" placeholder="Ej: Unos 40 clientes nuevos al mes">
         </div>
       </div>
     </div>
@@ -833,7 +878,7 @@
             <span class="logo-preview" id="logoPreview"><span class="ph">&#8679;</span></span>
             <span class="logo-info" id="logoInfo">
               <strong>Haz clic o arrastra tu logo aqui</strong>
-              <span>Se incluye en el PDF que descargas al final</span>
+              <span>Se incluye en el Word y en el PDF que descargas al final</span>
             </span>
             <button type="button" class="logo-remove" id="logoRemove" style="display:none;">Quitar</button>
           </label>
@@ -859,25 +904,23 @@
           </select>
         </div>
         <div class="field">
-          <label>Colores de tu marca<span class="hint">Si conoces los codigos HEX exactos, mejor. Si no, describe los colores</span></label>
-          <div style="display:flex;flex-direction:column;gap:8px;">
+          <label>Colores de tu marca<span class="hint">Sube tu logo arriba y extraelos automaticamente, o escribe los codigos HEX si los conoces</span></label>
+          <button type="button" class="mini-btn" id="extractColors">Extraer colores del logo</button>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
             <div class="color-row">
               <input type="color" name="color1_picker" value="#1E90FF">
               <input type="text" name="color1_hex" placeholder="Codigo HEX (ej: #1E90FF)">
-              <input type="text" name="color1_nombre" placeholder="Nombre" style="font-size:12px;">
-              <input type="text" name="color1_uso" placeholder="Donde se usa?" style="font-size:12px;">
+              <input type="text" name="color1_uso" placeholder="Donde se usa?">
             </div>
             <div class="color-row">
               <input type="color" name="color2_picker" value="#F5A623">
               <input type="text" name="color2_hex" placeholder="Codigo HEX">
-              <input type="text" name="color2_nombre" placeholder="Nombre" style="font-size:12px;">
-              <input type="text" name="color2_uso" placeholder="Donde se usa?" style="font-size:12px;">
+              <input type="text" name="color2_uso" placeholder="Donde se usa?">
             </div>
             <div class="color-row">
               <input type="color" name="color3_picker" value="#FFFFFF">
               <input type="text" name="color3_hex" placeholder="Codigo HEX">
-              <input type="text" name="color3_nombre" placeholder="Nombre" style="font-size:12px;">
-              <input type="text" name="color3_uso" placeholder="Donde se usa?" style="font-size:12px;">
+              <input type="text" name="color3_uso" placeholder="Donde se usa?">
             </div>
           </div>
         </div>
@@ -950,13 +993,15 @@
         <div><h2>Precios y Canales de Venta</h2><p class="sub">Cuanto cuesta y por donde se compra</p></div>
       </div>
       <div class="field-group">
-        <div class="field">
-          <label>Rango de precios<span class="hint">Precio mas bajo y mas alto que manejas</span></label>
-          <input type="text" name="rango_precios" placeholder="Ej: $15 - $500">
-        </div>
-        <div class="field">
-          <label>Ticket promedio de compra<span class="hint">Cuanto gasta en promedio un cliente</span></label>
-          <input type="text" name="ticket_promedio" placeholder="Ej: $85 por compra">
+        <div class="field-row">
+          <div class="field">
+            <label>Rango de precios<span class="hint">Precio mas bajo y mas alto que manejas</span></label>
+            <input type="text" name="rango_precios" placeholder="Ej: $15 - $500">
+          </div>
+          <div class="field">
+            <label>Ticket promedio de compra<span class="hint">Cuanto gasta en promedio un cliente</span></label>
+            <input type="text" name="ticket_promedio" placeholder="Ej: $85 por compra">
+          </div>
         </div>
         <div class="field">
           <label>Donde vendes hoy?</label>
@@ -980,16 +1025,12 @@
     <div class="form-section" data-section="Competencia">
       <div class="section-header">
         <div class="section-icon red">&#9878;</div>
-        <div><h2>Competencia</h2><p class="sub">Contra quien compites y que hacen</p></div>
+        <div><h2>Competencia</h2><p class="sub">Contra quien compites</p></div>
       </div>
       <div class="field-group">
         <div class="field">
-          <label>Quienes son tus competidores directos? <span class="req">*</span><span class="hint">Los negocios que tus clientes consideran antes de elegirte a ti</span></label>
-          <textarea name="competidores" rows="3" placeholder="Ej:&#10;1. Optica Vision Total — estan en 3 malls, precios mas bajos&#10;2. LenteExpress — venden mucho por Instagram&#10;3. ..."></textarea>
-        </div>
-        <div class="field">
-          <label>Que hacen ellos que tu NO haces (y te gustaria)?</label>
-          <textarea name="competencia_ventaja" rows="2" placeholder="Ej: Publican todos los dias en Instagram, tienen tienda online..."></textarea>
+          <label>Quienes son tus competidores directos? <span class="req">*</span><span class="hint">Los negocios que tus clientes consideran antes de elegirte a ti. Pega los links de sus redes si los tienes</span></label>
+          <textarea name="competidores" rows="3" placeholder="Ej:&#10;1. Optica Vision Total — instagram.com/... — estan en 3 malls, precios mas bajos&#10;2. LenteExpress — venden mucho por Instagram&#10;3. ..."></textarea>
         </div>
       </div>
     </div>
@@ -1046,10 +1087,6 @@
       </div>
       <div class="field-group">
         <div class="field">
-          <label>Hay algo que siempre quisiste hacer en marketing pero no has podido?</label>
-          <textarea name="sueno_marketing" rows="2" placeholder="Ej: Siempre quise hacer reels pero no se como empezar..."></textarea>
-        </div>
-        <div class="field">
           <label>Hay algo que NO quieres que hagamos o que te preocupa?</label>
           <textarea name="restricciones" rows="2" placeholder="Ej: No quiero que publiquen mi cara, no quiero humor..."></textarea>
         </div>
@@ -1062,8 +1099,16 @@
 
     <!-- Submit -->
     <div class="submit-section">
-      <button type="button" class="submit-btn" onclick="generatePDF()">Descargar PDF</button>
-      <p class="submit-note">Al hacer clic se genera un PDF con tus respuestas (con tu logo, si lo subiste).<br>Guardalo con "Guardar como PDF" y envialo a Juancito Ads por WhatsApp o email.</p>
+      <div class="btn-row">
+        <button type="button" class="submit-btn" onclick="generateWord()">Descargar Word editable</button>
+        <button type="button" class="submit-btn blue" onclick="sendWhatsApp()">Enviar por WhatsApp</button>
+        <button type="button" class="submit-btn ghost" onclick="generatePDF()">Descargar PDF</button>
+      </div>
+      <p class="submit-note">Ningun campo es obligatorio: descarga cuando quieras, aunque falten respuestas.<br>El Word se puede editar y el PDF se guarda desde el dialogo de impresion.</p>
+      <div class="save-row">
+        <span class="save-note" id="saveNote">Tus respuestas se guardan solas en este navegador</span>
+        <button type="button" class="link-btn" id="clearSaved">Borrar respuestas guardadas</button>
+      </div>
     </div>
 
   </form>
@@ -1072,10 +1117,31 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* ---------- Logo ---------- */
-var LOGO = { dataURL: '', name: '', size: 0 };
+/* ============ Config ============ */
+var WA_NUMBER = '50765969428';
+var STORE_KEY = 'juancitoads_onboarding_v1';
+var LOGO_KEY  = 'juancitoads_logo_v1';
 var MAX_LOGO_BYTES = 8 * 1024 * 1024;
+var MAX_LOGO_STORED = 1.6 * 1024 * 1024;
 
+var LOGO = { dataURL: '', name: '', size: 0 };
+var form, saveTimer;
+
+function esc(s) {
+  var d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+function showToast(msg, color) {
+  var toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.style.background = color || '#4ECB71';
+  toast.classList.add('visible');
+  setTimeout(function() { toast.classList.remove('visible'); }, 3500);
+}
+
+/* ============ Logo ============ */
 function initLogo() {
   var input = document.getElementById('logoInput');
   var drop = document.getElementById('logoDrop');
@@ -1085,7 +1151,6 @@ function initLogo() {
   input.addEventListener('change', function() {
     if (input.files && input.files[0]) handleLogoFile(input.files[0]);
   });
-
   ['dragenter', 'dragover'].forEach(function(evt) {
     drop.addEventListener(evt, function(e) {
       e.preventDefault(); e.stopPropagation();
@@ -1102,11 +1167,12 @@ function initLogo() {
     var files = e.dataTransfer && e.dataTransfer.files;
     if (files && files[0]) handleLogoFile(files[0]);
   });
-
   removeBtn.addEventListener('click', function(e) {
     e.preventDefault(); e.stopPropagation();
     clearLogo();
   });
+  var extract = document.getElementById('extractColors');
+  if (extract) extract.addEventListener('click', extractColorsFromLogo);
 }
 
 function handleLogoFile(file) {
@@ -1124,7 +1190,8 @@ function handleLogoFile(file) {
     LOGO.name = file.name;
     LOGO.size = file.size;
     renderLogo();
-    showToast('Logo cargado — se incluira en el PDF', '#4ECB71');
+    saveLogo();
+    showToast('Logo cargado — ya puedes extraer sus colores', '#4ECB71');
   };
   reader.onerror = function() { showToast('No se pudo leer el archivo', '#FF6B6B'); };
   reader.readAsDataURL(file);
@@ -1142,7 +1209,7 @@ function renderLogo() {
   } else {
     preview.innerHTML = '<span class="ph">&#8679;</span>';
     info.innerHTML = '<strong>Haz clic o arrastra tu logo aqui</strong>' +
-      '<span>Se incluye en el PDF que descargas al final</span>';
+      '<span>Se incluye en el Word y en el PDF que descargas al final</span>';
     removeBtn.style.display = 'none';
   }
 }
@@ -1151,10 +1218,157 @@ function clearLogo() {
   LOGO = { dataURL: '', name: '', size: 0 };
   var input = document.getElementById('logoInput');
   if (input) input.value = '';
+  try { localStorage.removeItem(LOGO_KEY); } catch (e) {}
   renderLogo();
 }
 
-/* ---------- Progreso de los 7 elementos ---------- */
+function saveLogo() {
+  try {
+    if (LOGO.dataURL && LOGO.dataURL.length < MAX_LOGO_STORED) {
+      localStorage.setItem(LOGO_KEY, JSON.stringify(LOGO));
+    } else {
+      localStorage.removeItem(LOGO_KEY);
+    }
+  } catch (e) {}
+}
+
+/* ============ Colores desde el logo ============ */
+function extractColorsFromLogo() {
+  if (!LOGO.dataURL) {
+    showToast('Primero sube tu logo aqui arriba', '#FF6B6B');
+    return;
+  }
+  var img = new Image();
+  img.onload = function() {
+    var w = Math.min(180, img.naturalWidth || 180);
+    var h = Math.min(180, img.naturalHeight || 180);
+    if (!w || !h) { w = 180; h = 180; }
+    var canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+    var pixels;
+    try {
+      pixels = ctx.getImageData(0, 0, w, h).data;
+    } catch (e) {
+      showToast('No se pudieron leer los colores de este archivo', '#FF6B6B');
+      return;
+    }
+    var buckets = {};
+    for (var i = 0; i < pixels.length; i += 4) {
+      var r = pixels[i], g = pixels[i + 1], b = pixels[i + 2], a = pixels[i + 3];
+      if (a < 200) continue;
+      if (r > 242 && g > 242 && b > 242) continue;
+      if (r < 22 && g < 22 && b < 22) continue;
+      var key = (r >> 4) + ',' + (g >> 4) + ',' + (b >> 4);
+      if (!buckets[key]) buckets[key] = { n: 0, r: 0, g: 0, b: 0 };
+      var bk = buckets[key];
+      bk.n++; bk.r += r; bk.g += g; bk.b += b;
+    }
+    var list = Object.keys(buckets).map(function(k) {
+      var bk = buckets[k];
+      return { n: bk.n, r: Math.round(bk.r / bk.n), g: Math.round(bk.g / bk.n), b: Math.round(bk.b / bk.n) };
+    }).sort(function(x, y) { return y.n - x.n; });
+
+    var picked = [];
+    list.forEach(function(c) {
+      if (picked.length >= 3) return;
+      var tooClose = picked.some(function(p) {
+        return Math.abs(p.r - c.r) + Math.abs(p.g - c.g) + Math.abs(p.b - c.b) < 90;
+      });
+      if (!tooClose) picked.push(c);
+    });
+    if (picked.length === 0) {
+      showToast('No se detectaron colores claros en el logo', '#FF6B6B');
+      return;
+    }
+    picked.forEach(function(c, idx) {
+      var hex = '#' + [c.r, c.g, c.b].map(function(v) {
+        return ('0' + v.toString(16)).slice(-2).toUpperCase();
+      }).join('');
+      var hexInput = document.querySelector('[name="color' + (idx + 1) + '_hex"]');
+      var picker = document.querySelector('[name="color' + (idx + 1) + '_picker"]');
+      if (hexInput) hexInput.value = hex;
+      if (picker) picker.value = hex;
+    });
+    saveState();
+    showToast('Colores extraidos del logo — revisa y corrige si hace falta', '#4ECB71');
+  };
+  img.onerror = function() { showToast('No se pudo leer la imagen del logo', '#FF6B6B'); };
+  img.src = LOGO.dataURL;
+}
+
+/* ============ Autoguardado ============ */
+function saveState() {
+  var data = {};
+  form.querySelectorAll('[name]').forEach(function(el) {
+    if (el.type === 'file') return;
+    if (el.type === 'checkbox') data[el.name + '|' + el.value] = el.checked;
+    else data[el.name] = el.value;
+  });
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    flashSaved();
+  } catch (e) {}
+}
+
+function queueSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveState, 400);
+}
+
+function flashSaved() {
+  var note = document.getElementById('saveNote');
+  if (!note) return;
+  note.textContent = 'Guardado en este navegador';
+  note.classList.add('saved');
+  clearTimeout(flashSaved.t);
+  flashSaved.t = setTimeout(function() {
+    note.classList.remove('saved');
+    note.textContent = 'Tus respuestas se guardan solas en este navegador';
+  }, 1800);
+}
+
+function restoreState() {
+  var raw = null;
+  try { raw = localStorage.getItem(STORE_KEY); } catch (e) { return false; }
+  if (!raw) return false;
+  var data;
+  try { data = JSON.parse(raw); } catch (e) { return false; }
+  var restored = false;
+  form.querySelectorAll('[name]').forEach(function(el) {
+    if (el.type === 'file') return;
+    if (el.type === 'checkbox') {
+      var k = el.name + '|' + el.value;
+      if (k in data) { el.checked = !!data[k]; if (data[k]) restored = true; }
+    } else if (el.name in data && data[el.name] != null && data[el.name] !== '') {
+      el.value = data[el.name];
+      restored = true;
+    }
+  });
+  try {
+    var rawLogo = localStorage.getItem(LOGO_KEY);
+    if (rawLogo) {
+      var saved = JSON.parse(rawLogo);
+      if (saved && saved.dataURL) { LOGO = saved; renderLogo(); restored = true; }
+    }
+  } catch (e) {}
+  return restored;
+}
+
+function clearSaved() {
+  if (!window.confirm('Se borraran todas las respuestas guardadas en este navegador. Continuar?')) return;
+  try {
+    localStorage.removeItem(STORE_KEY);
+    localStorage.removeItem(LOGO_KEY);
+  } catch (e) {}
+  form.reset();
+  clearLogo();
+  updateProgress();
+  showToast('Respuestas borradas', '#4ECB71');
+}
+
+/* ============ Progreso de los 7 elementos ============ */
 function isFilled(el) {
   if (el.type === 'checkbox') {
     var group = document.querySelectorAll('input[type="checkbox"][name="' + el.name + '"]');
@@ -1162,14 +1376,6 @@ function isFilled(el) {
     return false;
   }
   return !!el.value.trim();
-}
-
-function missingKeyFields() {
-  var missing = [];
-  document.querySelectorAll('.form-section.priority [data-key]').forEach(function(el) {
-    if (!isFilled(el)) missing.push(el);
-  });
-  return missing;
 }
 
 function updateProgress() {
@@ -1189,41 +1395,24 @@ function updateProgress() {
   }
 }
 
-function initForm() {
-  var form = document.getElementById('onboardingForm');
-  form.addEventListener('input', function(e) {
-    var field = e.target.closest('.field');
-    if (field) field.classList.remove('missing');
-    updateProgress();
-  });
-  form.addEventListener('change', function(e) {
-    var field = e.target.closest('.field');
-    if (field) field.classList.remove('missing');
-    updateProgress();
-  });
-  updateProgress();
-}
-
-/* ---------- Datos del formulario ---------- */
+/* ============ Datos del formulario ============ */
 function getFormData() {
   var data = [];
-  var sections = document.querySelectorAll('.form-section');
-  sections.forEach(function(section) {
+  document.querySelectorAll('.form-section').forEach(function(section) {
     var sectionName = section.dataset.section || '';
     var fields = [];
     section.querySelectorAll('.field').forEach(function(field) {
       var labelEl = field.querySelector('label');
       if (!labelEl) return;
-      var labelClone = labelEl.cloneNode(true);
-      var hints = labelClone.querySelectorAll('.hint, .req');
-      hints.forEach(function(h) { h.remove(); });
-      var label = labelClone.textContent.trim();
       if (field.hasAttribute('data-logo-field')) {
         if (LOGO.dataURL) {
           fields.push({ label: 'Logo de la marca', value: '__logo__', src: LOGO.dataURL, fileName: LOGO.name });
         }
         return;
       }
+      var labelClone = labelEl.cloneNode(true);
+      labelClone.querySelectorAll('.hint, .req').forEach(function(h) { h.remove(); });
+      var label = labelClone.textContent.trim();
       var input = field.querySelector('input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"]');
       var textarea = field.querySelector('textarea');
       var select = field.querySelector('select');
@@ -1249,52 +1438,44 @@ function getFormData() {
       colorRows.forEach(function(row) {
         var picker = row.querySelector('input[type="color"]');
         var texts = row.querySelectorAll('input[type="text"]');
-        var hex = (texts[0] && texts[0].value.trim()) || (picker ? picker.value : '');
-        var nombre = (texts[1] && texts[1].value.trim()) || '';
-        var uso = (texts[2] && texts[2].value.trim()) || '';
-        if (nombre || uso || (texts[0] && texts[0].value.trim())) {
-          colors.push({ hex: picker ? picker.value : hex, nombre: nombre, uso: uso, userHex: texts[0] ? texts[0].value.trim() : '' });
+        var userHex = texts[0] ? texts[0].value.trim() : '';
+        var uso = texts[1] ? texts[1].value.trim() : '';
+        if (userHex || uso) {
+          colors.push({ hex: picker ? picker.value : userHex, userHex: userHex, uso: uso });
         }
       });
       if (colors.length > 0) {
         fields.push({ label: 'Colores de marca', value: '__colors__', colors: colors });
       }
     }
-    if (fields.length > 0) data.push({ sectionName: sectionName, fields: fields, priority: section.classList.contains('priority') });
+    if (fields.length > 0) {
+      data.push({ sectionName: sectionName, fields: fields, priority: section.classList.contains('priority') });
+    }
   });
   return data;
 }
 
-function esc(s) {
-  var d = document.createElement('div');
-  d.textContent = s;
-  return d.innerHTML;
+function businessName() {
+  var el = document.querySelector('[name="nombre_negocio"]');
+  return (el && el.value.trim()) || 'Cliente';
 }
 
-/* ---------- PDF ---------- */
-var forcedGenerate = false;
+function todayLabel() {
+  return new Date().toLocaleDateString('es-PA', { year: 'numeric', month: 'long', day: 'numeric' });
+}
 
+function hasAnswers(data) {
+  return data.length > 0 && !data.every(function(s) { return s.fields.length === 0; });
+}
+
+function safeFileName(s) {
+  return s.replace(/[^a-zA-Z0-9 _-]/g, '').replace(/\s+/g, '-').slice(0, 40) || 'Cliente';
+}
+
+/* ============ PDF ============ */
 function generatePDF() {
-  var pending = missingKeyFields();
-  if (pending.length > 0 && !forcedGenerate) {
-    document.querySelectorAll('.field.missing').forEach(function(f) { f.classList.remove('missing'); });
-    pending.forEach(function(el) {
-      var field = el.closest('.field');
-      if (field) field.classList.add('missing');
-    });
-    var firstField = pending[0].closest('.field');
-    if (firstField) firstField.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    forcedGenerate = true;
-    showToast('Faltan ' + pending.length + ' datos prioritarios. Completalos o vuelve a hacer clic para descargar igual', '#FF6B6B');
-    return;
-  }
-  forcedGenerate = false;
-
   var data = getFormData();
-  var nameInput = document.querySelector('[name="nombre_negocio"]');
-  var businessName = (nameInput && nameInput.value.trim()) || 'Cliente';
-  var today = new Date().toLocaleDateString('es-PA', { year: 'numeric', month: 'long', day: 'numeric' });
-  if (data.length === 0 || data.every(function(s) { return s.fields.length === 0; })) {
+  if (!hasAnswers(data)) {
     showToast('Completa al menos algunos campos antes de descargar', '#FF6B6B');
     return;
   }
@@ -1308,7 +1489,6 @@ function generatePDF() {
           swatches += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">' +
             '<div style="width:28px;height:28px;border-radius:6px;background:' + esc(c.hex) + ';border:1px solid #ddd;flex-shrink:0;"></div>' +
             '<span style="font-size:13px;color:#333;font-family:monospace;">' + esc(c.userHex || c.hex) + '</span>' +
-            (c.nombre ? '<span style="font-size:13px;color:#555;"> — ' + esc(c.nombre) + '</span>' : '') +
             (c.uso ? '<span style="font-size:12px;color:#888;"> (' + esc(c.uso) + ')</span>' : '') +
             '</div>';
         });
@@ -1341,7 +1521,7 @@ function generatePDF() {
     : '';
 
   var pdfHTML = '<!DOCTYPE html><html><head><meta charset="utf-8">' +
-    '<title>Onboarding ' + esc(businessName) + ' — Juancito Ads</title>' +
+    '<title>Onboarding ' + esc(businessName()) + ' — Juancito Ads</title>' +
     '<style>' +
     '@page{size:letter;margin:20mm 18mm 25mm 18mm}' +
     '*{box-sizing:border-box;margin:0;padding:0}' +
@@ -1352,8 +1532,8 @@ function generatePDF() {
     '<div><div style="font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:26px;color:#050D1F;letter-spacing:-0.02em;">JUANCITO<span style="color:#F5A623;"> ADS</span></div>' +
     '<div style="font-size:11px;color:#666;margin-top:4px;letter-spacing:0.04em;">FORMULARIO DE ONBOARDING</div></div>' +
     '<div style="text-align:right;">' + headerLogo +
-    '<div style="font-size:20px;font-weight:800;color:#050D1F;font-family:Inter,system-ui,sans-serif;">' + esc(businessName) + '</div>' +
-    '<div style="font-size:12px;color:#888;margin-top:4px;">' + esc(today) + '</div></div></div>' +
+    '<div style="font-size:20px;font-weight:800;color:#050D1F;font-family:Inter,system-ui,sans-serif;">' + esc(businessName()) + '</div>' +
+    '<div style="font-size:12px;color:#888;margin-top:4px;">' + esc(todayLabel()) + '</div></div></div>' +
     sectionsHTML +
     '<div style="border-top:2px solid #050D1F;padding-top:16px;margin-top:40px;display:flex;justify-content:space-between;align-items:center;">' +
     '<div style="font-size:11px;color:#888;">Documento generado para uso interno de Juancito Ads</div>' +
@@ -1375,12 +1555,329 @@ function generatePDF() {
   }
 }
 
-function showToast(msg, color) {
-  var toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.style.background = color || '#4ECB71';
-  toast.classList.add('visible');
-  setTimeout(function() { toast.classList.remove('visible'); }, 3500);
+/* ============ ZIP minimo (para el .docx) ============ */
+function crc32(buf) {
+  var table = crc32.table;
+  if (!table) {
+    table = crc32.table = new Uint32Array(256);
+    for (var i = 0; i < 256; i++) {
+      var c = i;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[i] = c >>> 0;
+    }
+  }
+  var crc = 0xFFFFFFFF;
+  for (var j = 0; j < buf.length; j++) crc = (crc >>> 8) ^ table[(crc ^ buf[j]) & 0xFF];
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+function zipStore(files) {
+  var enc = new TextEncoder();
+  var parts = [], central = [], offset = 0, total = 0;
+  files.forEach(function(f) {
+    var nameBytes = enc.encode(f.name);
+    var crc = crc32(f.data);
+    var local = new Uint8Array(30 + nameBytes.length);
+    var dv = new DataView(local.buffer);
+    dv.setUint32(0, 0x04034b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true);
+    dv.setUint16(10, 0, true);
+    dv.setUint16(12, 0, true);
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, f.data.length, true);
+    dv.setUint32(22, f.data.length, true);
+    dv.setUint16(26, nameBytes.length, true);
+    dv.setUint16(28, 0, true);
+    local.set(nameBytes, 30);
+
+    var cd = new Uint8Array(46 + nameBytes.length);
+    var cdv = new DataView(cd.buffer);
+    cdv.setUint32(0, 0x02014b50, true);
+    cdv.setUint16(4, 20, true);
+    cdv.setUint16(6, 20, true);
+    cdv.setUint16(8, 0x0800, true);
+    cdv.setUint16(10, 0, true);
+    cdv.setUint16(12, 0, true);
+    cdv.setUint16(14, 0, true);
+    cdv.setUint32(16, crc, true);
+    cdv.setUint32(20, f.data.length, true);
+    cdv.setUint32(24, f.data.length, true);
+    cdv.setUint16(28, nameBytes.length, true);
+    cdv.setUint32(42, offset, true);
+    cd.set(nameBytes, 46);
+
+    parts.push(local, f.data);
+    central.push(cd);
+    offset += local.length + f.data.length;
+    total += local.length + f.data.length;
+  });
+  var centralSize = central.reduce(function(a, c) { return a + c.length; }, 0);
+  var end = new Uint8Array(22);
+  var edv = new DataView(end.buffer);
+  edv.setUint32(0, 0x06054b50, true);
+  edv.setUint16(8, files.length, true);
+  edv.setUint16(10, files.length, true);
+  edv.setUint32(12, centralSize, true);
+  edv.setUint32(16, offset, true);
+
+  var out = new Uint8Array(total + centralSize + 22);
+  var pos = 0;
+  parts.forEach(function(p) { out.set(p, pos); pos += p.length; });
+  central.forEach(function(c) { out.set(c, pos); pos += c.length; });
+  out.set(end, pos);
+  return out;
+}
+
+function base64ToBytes(b64) {
+  var bin = atob(b64);
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+/* ============ Word (.docx) ============ */
+function xmlEsc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+
+function wPara(text, opt) {
+  opt = opt || {};
+  var rPr = '<w:rPr>' +
+    (opt.bold ? '<w:b/>' : '') +
+    (opt.caps ? '<w:caps/>' : '') +
+    '<w:color w:val="' + (opt.color || '222222') + '"/>' +
+    '<w:sz w:val="' + (opt.size || 22) + '"/>' +
+    '<w:szCs w:val="' + (opt.size || 22) + '"/>' +
+    '</w:rPr>';
+  var pPr = '<w:pPr><w:spacing w:before="' + (opt.before || 0) + '" w:after="' + (opt.after || 80) + '"/>' +
+    (opt.border ? '<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="' + opt.border + '"/></w:pBdr>' : '') +
+    '</w:pPr>';
+  var runs = String(text).split('\n').map(function(line, i) {
+    return (i > 0 ? '<w:r>' + rPr + '<w:br/></w:r>' : '') +
+      '<w:r>' + rPr + '<w:t xml:space="preserve">' + xmlEsc(line) + '</w:t></w:r>';
+  }).join('');
+  return '<w:p>' + pPr + runs + '</w:p>';
+}
+
+function wImage(widthPx, heightPx) {
+  var cx = Math.round(widthPx * 9525), cy = Math.round(heightPx * 9525);
+  return '<w:p><w:pPr><w:spacing w:after="200"/></w:pPr><w:r><w:drawing>' +
+    '<wp:inline distT="0" distB="0" distL="0" distR="0">' +
+    '<wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+    '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+    '<wp:docPr id="1" name="Logo"/>' +
+    '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+    '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+    '<pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+    '<pic:blipFill><a:blip r:embed="rId10"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+    '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>' +
+    '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+    '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+}
+
+function logoAsPng() {
+  return new Promise(function(resolve) {
+    if (!LOGO.dataURL) { resolve(null); return; }
+    var img = new Image();
+    img.onload = function() {
+      var w = img.naturalWidth || 300, h = img.naturalHeight || 150;
+      var scale = Math.min(1, 600 / w);
+      var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+      var canvas = document.createElement('canvas');
+      canvas.width = cw; canvas.height = ch;
+      try {
+        canvas.getContext('2d').drawImage(img, 0, 0, cw, ch);
+        var url = canvas.toDataURL('image/png');
+        resolve({ bytes: base64ToBytes(url.split(',')[1]), w: cw, h: ch });
+      } catch (e) { resolve(null); }
+    };
+    img.onerror = function() { resolve(null); };
+    img.src = LOGO.dataURL;
+  });
+}
+
+function generateWord() {
+  var data = getFormData();
+  if (!hasAnswers(data)) {
+    showToast('Completa al menos algunos campos antes de descargar', '#FF6B6B');
+    return;
+  }
+  logoAsPng().then(function(png) {
+    var body = '';
+    body += wPara('JUANCITO ADS', { bold: true, size: 20, color: '050D1F', caps: true, after: 40 });
+    body += wPara('Formulario de Onboarding', { bold: true, size: 40, color: '050D1F', after: 40 });
+    body += wPara(businessName() + '  ·  ' + todayLabel(), { size: 22, color: '777777', after: 200, border: '050D1F' });
+    if (png) {
+      var maxW = 200;
+      var scale = Math.min(1, maxW / png.w);
+      body += wImage(png.w * scale, png.h * scale);
+    }
+    data.forEach(function(section) {
+      var title = section.sectionName + (section.priority ? '   [PRIORIDAD]' : '');
+      body += wPara(title, {
+        bold: true, size: 28, before: 260, after: 120,
+        color: section.priority ? 'B8760A' : '050D1F',
+        border: section.priority ? 'F5A623' : '1E90FF'
+      });
+      section.fields.forEach(function(f) {
+        body += wPara(f.label, { bold: true, size: 18, color: '1A7CE0', caps: true, after: 20, before: 120 });
+        if (f.value === '__colors__' && f.colors) {
+          f.colors.forEach(function(c) {
+            body += wPara((c.userHex || c.hex) + (c.uso ? '  —  ' + c.uso : ''), { size: 22 });
+          });
+        } else if (f.value === '__logo__') {
+          body += wPara('Logo adjunto: ' + (f.fileName || 'logo') + (png ? ' (incluido arriba)' : ' (formato no incrustable, pidelo por WhatsApp)'), { size: 22 });
+        } else {
+          body += wPara(f.value, { size: 22 });
+        }
+      });
+    });
+    body += wPara('Juancito Ads  ·  WhatsApp +507 6596-9428  ·  juanarrietabusiness@gmail.com',
+      { size: 18, color: '777777', before: 400 });
+
+    var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"' +
+      ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"' +
+      ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"' +
+      ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"' +
+      ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<w:body>' + body +
+      '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/>' +
+      '<w:pgMar w:top="1134" w:right="1021" w:bottom="1134" w:left="1021" w:header="709" w:footer="709" w:gutter="0"/>' +
+      '</w:sectPr></w:body></w:document>';
+
+    var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Default Extension="png" ContentType="image/png"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '</Types>';
+
+    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      '</Relationships>';
+
+    var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      (png ? '<Relationship Id="rId10" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo.png"/>' : '') +
+      '</Relationships>';
+
+    var enc = new TextEncoder();
+    var files = [
+      { name: '[Content_Types].xml', data: enc.encode(contentTypes) },
+      { name: '_rels/.rels', data: enc.encode(rootRels) },
+      { name: 'word/document.xml', data: enc.encode(doc) },
+      { name: 'word/_rels/document.xml.rels', data: enc.encode(docRels) }
+    ];
+    if (png) files.push({ name: 'word/media/logo.png', data: png.bytes });
+
+    var blob = new Blob([zipStore(files)], {
+      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'Onboarding-' + safeFileName(businessName()) + '.docx';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
+    showToast('Word descargado — lo puedes editar y corregir', '#4ECB71');
+  });
+}
+
+/* ============ WhatsApp ============ */
+function fieldLabel(el) {
+  var field = el.closest('.field');
+  var labelEl = field && field.querySelector('label');
+  if (!labelEl) return '';
+  var clone = labelEl.cloneNode(true);
+  clone.querySelectorAll('.hint, .req').forEach(function(h) { h.remove(); });
+  return clone.textContent.trim().replace(/\?$/, '');
+}
+
+function valueOf(el, max) {
+  var v = '';
+  if (el.type === 'checkbox') {
+    var checked = [];
+    document.querySelectorAll('input[type="checkbox"][name="' + el.name + '"]').forEach(function(cb) {
+      if (cb.checked) checked.push(cb.value);
+    });
+    v = checked.join(', ');
+  } else if (el.tagName === 'SELECT') {
+    v = el.value ? el.options[el.selectedIndex].text : '';
+    if (v === 'Seleccionar...') v = '';
+  } else {
+    v = el.value.trim();
+  }
+  v = v.replace(/\s*\n+\s*/g, ' / ');
+  if (max && v.length > max) v = v.slice(0, max - 3) + '...';
+  return v;
+}
+
+function waLine(name, max) {
+  var el = document.querySelector('[name="' + name + '"]');
+  if (!el) return null;
+  var v = valueOf(el, max || 140);
+  return v ? '- ' + fieldLabel(el) + ': ' + v : null;
+}
+
+/* El resumen de WhatsApp es un aviso corto: siempre lleva los datos de contacto
+   y los 7 elementos. El detalle completo viaja en el Word. */
+function sendWhatsApp() {
+  if (!hasAnswers(getFormData())) {
+    showToast('Completa al menos algunos campos antes de enviar', '#FF6B6B');
+    return;
+  }
+  var lines = ['*FICHA DE ONBOARDING - ' + businessName().toUpperCase() + '*', todayLabel(), ''];
+
+  var datos = ['nombre_dueno', 'whatsapp', 'rubro', 'descripcion_producto'].map(function(n) {
+    return waLine(n, 110);
+  }).filter(Boolean);
+  if (datos.length) lines.push('*Datos del negocio*', datos.join('\n'), '');
+
+  var completos = 0;
+  document.querySelectorAll('.form-section.priority').forEach(function(section) {
+    var block = [];
+    section.querySelectorAll('[data-key]').forEach(function(el) {
+      if (el.type === 'checkbox' && block.some(function(l) { return l.indexOf(fieldLabel(el)) === 2; })) return;
+      var v = valueOf(el, 120);
+      if (v) block.push('- ' + fieldLabel(el) + ': ' + v);
+    });
+    if (block.length === 0) return;
+    completos++;
+    var titulo = (section.dataset.section || '').replace(/&quot;/g, '"');
+    lines.push('*' + titulo + '*', block.join('\n'), '');
+  });
+
+  var proceso = ['proceso_venta', 'forma_cierre'].map(function(n) { return waLine(n, 120); }).filter(Boolean);
+  if (proceso.length) lines.push('*Proceso de venta y cierre*', proceso.join('\n'), '');
+
+  if (LOGO.dataURL) lines.push('Logo listo para enviar: ' + LOGO.name, '');
+  lines.push('Elementos de venta cubiertos: ' + completos + ' de 7.');
+  lines.push('Te envio el Word con la ficha completa.');
+
+  var msg = lines.join('\n');
+  if (msg.length > 3500) msg = msg.slice(0, 3400) + '\n\n(Resumen recortado — el detalle va en el Word)';
+  window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+  showToast('Abriendo WhatsApp con tu resumen', '#4ECB71');
+}
+
+/* ============ Init ============ */
+function initForm() {
+  form = document.getElementById('onboardingForm');
+  form.addEventListener('input', function() { queueSave(); updateProgress(); });
+  form.addEventListener('change', function() { queueSave(); updateProgress(); });
+  var clearBtn = document.getElementById('clearSaved');
+  if (clearBtn) clearBtn.addEventListener('click', clearSaved);
+  var restored = restoreState();
+  updateProgress();
+  if (restored) showToast('Recuperamos las respuestas que ya habias escrito', '#4ECB71');
 }
 
 initLogo();
