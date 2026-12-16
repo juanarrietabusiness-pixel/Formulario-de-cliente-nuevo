@@ -1141,6 +1141,50 @@ function showToast(msg, color) {
   setTimeout(function() { toast.classList.remove('visible'); }, 3500);
 }
 
+/* Descarga de archivos. Dentro del visor de Claude el navegador no deja
+   bajar archivos directamente: ahi se usa la capacidad "downloads". */
+var DOWNLOADS = null, downloadsAsked = false;
+
+function getDownloads() {
+  if (DOWNLOADS) return Promise.resolve(DOWNLOADS);
+  if (downloadsAsked || !window.claude || typeof window.claude.use !== 'function') {
+    return Promise.resolve(DOWNLOADS);
+  }
+  downloadsAsked = true;
+  try {
+    return window.claude.use('downloads').then(function(d) {
+      DOWNLOADS = d;
+      return d;
+    }, function() { return null; });
+  } catch (e) {
+    return Promise.resolve(null);
+  }
+}
+
+function saveFile(filename, blob, okMsg) {
+  return getDownloads().then(function(d) {
+    if (d) {
+      return d.save({ filename: filename, data: blob }).then(function() {
+        showToast(okMsg, '#4ECB71');
+      }, function(err) {
+        var code = err && err.code;
+        if (code === 'declined') showToast('Descarga cancelada', '#FF6B6B');
+        else if (code === 'rate_limited') showToast('Espera unos segundos e intentalo de nuevo', '#FF6B6B');
+        else showToast('No se pudo guardar el archivo' + (err && err.message ? ': ' + err.message : ''), '#FF6B6B');
+      });
+    }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
+    showToast(okMsg, '#4ECB71');
+  });
+}
+
 /* ============ Logo ============ */
 function initLogo() {
   var input = document.getElementById('logoInput');
@@ -1545,14 +1589,18 @@ function generatePDF() {
     '<div style="color:#A0B4CC;font-size:12px;margin-top:8px;">En el dialogo de impresion, selecciona <strong>"Guardar como PDF"</strong> como destino</div></div>' +
     '</body></html>';
 
-  var pdfWindow = window.open('', '_blank');
+  var pdfWindow = null;
+  try { pdfWindow = window.open('', '_blank'); } catch (e) { pdfWindow = null; }
   if (pdfWindow) {
     pdfWindow.document.write(pdfHTML);
     pdfWindow.document.close();
     showToast('PDF generado — guardalo desde el dialogo de impresion', '#4ECB71');
-  } else {
-    showToast('Permite las ventanas emergentes para generar el PDF', '#FF6B6B');
+    return;
   }
+  // Sin ventanas emergentes (p.ej. dentro del visor): se baja listo para imprimir.
+  saveFile('Onboarding-' + safeFileName(businessName()) + '.html',
+    new Blob([pdfHTML], { type: 'text/html' }),
+    'Archivo descargado — abrelo y usa Imprimir para guardarlo en PDF');
 }
 
 /* ============ ZIP minimo (para el .docx) ============ */
@@ -1779,15 +1827,8 @@ function generateWord() {
     var blob = new Blob([zipStore(files)], {
       type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
     });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'Onboarding-' + safeFileName(businessName()) + '.docx';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
-    showToast('Word descargado — lo puedes editar y corregir', '#4ECB71');
+    saveFile('Onboarding-' + safeFileName(businessName()) + '.docx', blob,
+      'Word descargado — lo puedes editar y corregir');
   });
 }
 
@@ -1864,8 +1905,40 @@ function sendWhatsApp() {
 
   var msg = lines.join('\n');
   if (msg.length > 3500) msg = msg.slice(0, 3400) + '\n\n(Resumen recortado — el detalle va en el Word)';
-  window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
-  showToast('Abriendo WhatsApp con tu resumen', '#4ECB71');
+  var waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  var waWin = null;
+  try { waWin = window.open(waUrl, '_blank'); } catch (e) { waWin = null; }
+  if (waWin) {
+    showToast('Abriendo WhatsApp con tu resumen', '#4ECB71');
+    return;
+  }
+  copyText(msg).then(function(ok) {
+    showToast(ok ? 'Resumen copiado — pegalo en el chat de WhatsApp'
+                 : 'No se pudo abrir WhatsApp aqui. Descarga el Word y envialo',
+      ok ? '#4ECB71' : '#FF6B6B');
+  });
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(function() { return true; },
+      function() { return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+
+function legacyCopy(text) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
 }
 
 /* ============ Init ============ */
@@ -1875,6 +1948,7 @@ function initForm() {
   form.addEventListener('change', function() { queueSave(); updateProgress(); });
   var clearBtn = document.getElementById('clearSaved');
   if (clearBtn) clearBtn.addEventListener('click', clearSaved);
+  getDownloads();
   var restored = restoreState();
   updateProgress();
   if (restored) showToast('Recuperamos las respuestas que ya habias escrito', '#4ECB71');
